@@ -11,7 +11,7 @@ services:
             SITE_ADDRESS: "${SITE_ADDRESS:-:80}"
         volumes:
             - ./docker/prod/Caddyfile:/etc/caddy/Caddyfile:ro
-            - jebolin_public_prod:/var/www/html/public:ro
+            - jebolin_public_prod:/var/www/html/public
             - ./storage/app/public:/var/www/html/public/storage:ro
             - caddy_data:/data
             - caddy_config:/config

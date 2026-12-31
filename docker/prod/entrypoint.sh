@@ -20,6 +20,8 @@ if [ "$1" = "php-fpm" ]; then
     if [ -d /shared-public ]; then
         rm -rf /shared-public/build
         cp -a /var/www/html/public/. /shared-public/
+        rm -f /shared-public/storage
+        mkdir -p /shared-public/storage
     fi
 
     php artisan package:discover --ansi || true
