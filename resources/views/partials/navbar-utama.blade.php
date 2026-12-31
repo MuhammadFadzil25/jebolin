@@ -7,6 +7,7 @@
         ['slug' => 'utbk', 'suffix' => 'PTN', 'warnaGelap' => '#C084FC', 'warnaTerang' => '#6D28D9'],
     ];
     $slugAktif = request()->route('slug');
+    $petaKunciNavbar = app(\App\Services\Keamanan\KunciHalamanService::class)->petaStatus();
 @endphp
 
 <div x-data="{
@@ -96,15 +97,22 @@
         <div class="mx-auto flex max-w-7xl items-stretch justify-center overflow-x-auto px-2 sm:px-6 lg:px-8">
             <div class="flex items-stretch justify-center divide-x divide-blue-200/70 dark:divide-white/[0.07]">
                 @foreach ($jalurNavigasi as $item)
-                    @php $aktif = request()->routeIs('beranda.jalur') && $slugAktif === $item['slug']; @endphp
+                    @php
+                        $aktif = request()->routeIs('beranda.jalur') && $slugAktif === $item['slug'];
+                        $isTerkunci = (bool) ($petaKunciNavbar['jalur_'.$item['slug']]['terkunci'] ?? false);
+                    @endphp
                     <a href="{{ route('beranda.jalur', ['slug' => $item['slug']]) }}"
-                        class="group relative flex shrink-0 items-center justify-center px-4 py-2.5 transition-all duration-200 sm:px-6 {{ $aktif ? 'bg-blue-100/80 opacity-100 dark:bg-white/[0.08]' : 'opacity-90 hover:bg-blue-50 hover:opacity-100 dark:opacity-80 dark:hover:bg-white/[0.04]' }}">
+                        class="group relative flex shrink-0 items-center justify-center gap-1.5 px-4 py-2.5 transition-all duration-200 sm:px-6 {{ $aktif ? 'bg-blue-100/80 opacity-100 dark:bg-white/[0.08]' : 'opacity-90 hover:bg-blue-50 hover:opacity-100 dark:opacity-80 dark:hover:bg-white/[0.04]' }}"
+                        @if ($isTerkunci) title="Akses sementara terkunci" @endif>
                         <x-logo-jebolin
                             :suffix="$item['suffix']"
                             :warnaAksen="$item['warnaGelap']"
                             :warnaAksenTerang="$item['warnaTerang']"
                             ukuran="xs"
                             :modeGelap="false" />
+                        @if ($isTerkunci)
+                            <i data-lucide="lock" class="h-3 w-3 shrink-0 text-slate-400 dark:text-slate-500" aria-label="Terkunci"></i>
+                        @endif
                         <span class="logo-seg1-adaptive absolute inset-x-0 bottom-0 h-[3px] transition-all duration-200 {{ $aktif ? 'opacity-100' : 'opacity-0 group-hover:opacity-60' }}"
                             style="--aksen-terang: {{ $item['warnaTerang'] }}; --aksen-gelap: {{ $item['warnaGelap'] }};"></span>
                     </a>

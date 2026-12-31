@@ -28,11 +28,17 @@ class GoogleAuthController extends Controller
 
     public function arahkanKeGoogle(Request $request): RedirectResponse
     {
-        $fokus = $request->query('fokus');
+        $fokus = is_string($request->query('fokus')) ? $request->query('fokus') : null;
+        $stateToken = Str::random(40);
+
+        $request->session()->put('google_oauth_state', $stateToken);
+        $request->session()->put('google_oauth_fokus', $fokus);
 
         try {
-            $url = $this->googleOAuthService->buatUrlOtorisasi(is_string($fokus) ? $fokus : null);
+            $url = $this->googleOAuthService->buatUrlOtorisasi($fokus, $stateToken);
         } catch (RuntimeException $e) {
+            $request->session()->forget(['google_oauth_state', 'google_oauth_fokus']);
+
             return redirect()->route('login')->with('galat', $e->getMessage());
         }
 
@@ -42,10 +48,16 @@ class GoogleAuthController extends Controller
     public function callbackGoogle(Request $request): RedirectResponse
     {
         $code = (string) $request->query('code', '');
-        $fokus = $request->query('state');
+        $stateDiterima = (string) $request->query('state', '');
+        $stateTersimpan = (string) $request->session()->pull('google_oauth_state', '');
+        $fokus = $request->session()->pull('google_oauth_fokus');
 
         if ($code === '') {
             return redirect()->route('login')->with('galat', 'Autentikasi Google dibatalkan.');
+        }
+
+        if ($stateTersimpan === '' || ! hash_equals($stateTersimpan, $stateDiterima)) {
+            return redirect()->route('login')->with('galat', 'Sesi autentikasi Google tidak valid. Silakan coba kembali.');
         }
 
         try {

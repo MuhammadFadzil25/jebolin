@@ -8,6 +8,7 @@ use App\Models\JalurUjian;
 use App\Models\SesiUjian;
 use App\Models\UlasanAlumni;
 use App\Models\User;
+use App\Services\Keamanan\KunciHalamanService;
 use Database\Seeders\JebolinAwalSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -109,6 +110,11 @@ class BerandaHeroTest extends TestCase
 
     public function test_standar_baru_pindah_ke_jebolin_asn_dan_dashboard_gaya_kwarda(): void
     {
+        $adminIt = User::where('email', 'admin.it@jebolin.com')->firstOrFail();
+        $kunciService = app(KunciHalamanService::class);
+        $kunciService->ubahStatus('jalur_cpns', false, null, $adminIt, '127.0.0.1');
+        $kunciService->ubahStatus('jalur_bumn', false, null, $adminIt, '127.0.0.1');
+
         $asn = $this->get('/cpns');
         $asn->assertOk();
         $asn->assertSee('Standar baru persiapan seleksi');

@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\BankSoalAdminController;
 use App\Http\Controllers\Admin\KontenAdminController;
 use App\Http\Controllers\Admin\PaketTryoutAdminController;
 use App\Http\Controllers\AdminIT\DashboardAdminController;
+use App\Http\Controllers\AdminIT\KunciHalamanAdminController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\Auth\KeamananAkunController;
@@ -24,24 +25,39 @@ use App\Http\Controllers\Publik\SeoController;
 use Illuminate\Support\Facades\Route;
 
 // First Navbar — Halaman utama korporat jebolin.com & SEO magnet publik
-Route::get('/', [BerandaUtamaController::class, 'beranda'])->name('beranda');
-Route::get('/cek-formasi', [CekFormasiPublikController::class, 'index'])->name('publik.cek-formasi');
-Route::get('/kalkulator-skd-skb', [KalkulatorPublikController::class, 'index'])->name('kalkulator.skd-skb');
+Route::get('/', [BerandaUtamaController::class, 'beranda'])
+    ->middleware('kunci.halaman:beranda')
+    ->name('beranda');
+Route::get('/cek-formasi', [CekFormasiPublikController::class, 'index'])
+    ->middleware('kunci.halaman:cek_formasi')
+    ->name('publik.cek-formasi');
+Route::get('/kalkulator-skd-skb', [KalkulatorPublikController::class, 'index'])
+    ->middleware('kunci.halaman:kalkulator')
+    ->name('kalkulator.skd-skb');
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('seo.sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('seo.robots');
-Route::get('/materi', [MateriController::class, 'index'])->name('materi');
-Route::get('/alumni', [BerandaUtamaController::class, 'alumni'])->name('alumni');
-Route::get('/aksi-nyata', [AksiNyataController::class, 'index'])->name('aksi-nyata');
-Route::get('/produk', [BerandaUtamaController::class, 'produk'])->name('produk');
+Route::get('/materi', [MateriController::class, 'index'])
+    ->middleware('kunci.halaman:materi')
+    ->name('materi');
+Route::get('/alumni', [BerandaUtamaController::class, 'alumni'])
+    ->middleware('kunci.halaman:alumni')
+    ->name('alumni');
+Route::get('/aksi-nyata', [AksiNyataController::class, 'index'])
+    ->middleware('kunci.halaman:aksi_nyata')
+    ->name('aksi-nyata');
+Route::get('/produk', [BerandaUtamaController::class, 'produk'])
+    ->middleware('kunci.halaman:produk')
+    ->name('produk');
 Route::get('/kebijakan-privasi', [BerandaUtamaController::class, 'legalPrivasi'])->name('legal.privasi');
 Route::get('/syarat-ketentuan', [BerandaUtamaController::class, 'legalSyarat'])->name('legal.syarat');
 Route::get('/verifikasi/rapor/{kode}', [BerandaUtamaController::class, 'verifikasiRapor'])
     ->middleware('throttle:30,1')
     ->name('verifikasi.rapor');
 
-// Second Navbar — Satu halaman per ekosistem jalur
+// Second Navbar — Satu halaman per ekosistem jalur (default terkunci via KunciHalamanService)
 Route::get('/{slug}', [BerandaHeroController::class, 'index'])
     ->whereIn('slug', ['cpns', 'bumn', 'pppk', 'kedinasan', 'utbk'])
+    ->middleware('kunci.halaman:jalur')
     ->name('beranda.jalur');
 
 // Autentikasi (Guest)
@@ -221,6 +237,13 @@ Route::middleware(['auth', 'akun.aktif', 'role:admin_it,admin,tim_konten'])
                 ->middleware('throttle:30,1')
                 ->name('pembayaran.tolak');
             Route::get('/log-aktivitas', [DashboardAdminController::class, 'log'])->name('log');
+            Route::get('/kunci-halaman', [KunciHalamanAdminController::class, 'index'])->name('kunci-halaman.index');
+            Route::patch('/kunci-halaman/{kunci}', [KunciHalamanAdminController::class, 'toggle'])
+                ->middleware('throttle:60,1')
+                ->name('kunci-halaman.toggle');
+            Route::post('/kunci-halaman/grup', [KunciHalamanAdminController::class, 'ubahGrup'])
+                ->middleware('throttle:30,1')
+                ->name('kunci-halaman.grup');
             Route::get('/akun', [DashboardAdminController::class, 'akun'])->name('akun.index');
             Route::post('/akun', [DashboardAdminController::class, 'buatAkun'])
                 ->middleware('throttle:30,1')

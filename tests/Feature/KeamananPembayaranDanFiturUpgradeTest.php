@@ -65,7 +65,8 @@ class KeamananPembayaranDanFiturUpgradeTest extends TestCase
             ));
         });
 
-        $resp = $this->get('/auth/google/callback?code=valid-code&state=cpns');
+        $resp = $this->withSession(['google_oauth_state' => 'state-valid-2fa', 'google_oauth_fokus' => 'cpns'])
+            ->get('/auth/google/callback?code=valid-code&state=state-valid-2fa');
 
         $resp->assertRedirect(route('auth.2fa.form'));
         $this->assertGuest();

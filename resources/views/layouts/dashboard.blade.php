@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#0B1F42">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+    <link rel="shortcut icon" href="/favicon.ico?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
     <title>@yield('judul', 'Dashboard — jebolin.com')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,6 +71,7 @@
                         $aktifLaporan = request()->routeIs('admin.laporan-soal*');
                         $aktifAkunAdmin = request()->routeIs('admin.akun.*');
                         $aktifLog = request()->routeIs('admin.log');
+                        $aktifKunciHalaman = request()->routeIs('admin.kunci-halaman.*');
                     @endphp
                     <a href="{{ route('admin.dashboard') }}" @if ($aktifAdmin) aria-current="page" @endif
                         class="{{ $navBase }} {{ $aktifAdmin ? $navActive : $navInactive }}">
@@ -141,6 +147,15 @@
                                 @endif
                                 <i data-lucide="activity" class="{{ $iconBase }} {{ $aktifLog ? 'text-[#C27803]' : $iconInactive }}"></i>
                                 <span>Log Aktivitas</span>
+                            </a>
+
+                            <a href="{{ route('admin.kunci-halaman.index') }}" @if ($aktifKunciHalaman) aria-current="page" @endif
+                                class="{{ $navBase }} {{ $aktifKunciHalaman ? $navActive : $navInactive }}">
+                                @if ($aktifKunciHalaman)
+                                    <span class="absolute bottom-2.5 left-0 top-2.5 w-[3.5px] rounded-r-full bg-[#C27803]"></span>
+                                @endif
+                                <i data-lucide="lock" class="{{ $iconBase }} {{ $aktifKunciHalaman ? 'text-[#C27803]' : $iconInactive }}"></i>
+                                <span>Kunci Halaman</span>
                             </a>
                         </div>
                     @endif

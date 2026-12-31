@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#0B1F42">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+    <link rel="shortcut icon" href="/favicon.ico?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
     <title>@yield('judul', 'jebolin.com — Platform Tryout CAT & Riset Formasi CPNS Berbasis Data 2024')</title>
     <meta name="description" content="@yield('deskripsi', 'Simulasi CAT SKD CPNS 110 soal layar penuh terkunci, cek 30.695 formasi SSCASN, ambang aman acuan riset BKN 2024, kalkulator SKD 40% + SKB 60%, dan Mini-LMS terukur.')">
     <meta name="robots" content="@yield('robots', 'index, follow')">

@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\CatatAktivitasPengguna;
 use App\Http\Middleware\CatatKunjunganWeb;
+use App\Http\Middleware\CekKunciHalamanPublik;
 use App\Http\Middleware\EnsureAccountActive;
 use App\Http\Middleware\RoleMiddleware;
 use App\Http\Middleware\SecurityHeadersMiddleware;
@@ -33,6 +34,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => RoleMiddleware::class,
             'akun.aktif' => EnsureAccountActive::class,
+            'kunci.halaman' => CekKunciHalamanPublik::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

@@ -18,6 +18,7 @@ use App\Models\StatistikSoalGlobal;
 use App\Models\SubtesUjian;
 use App\Models\TopikMateri;
 use App\Models\User;
+use App\Services\Keamanan\KunciHalamanService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -26,6 +27,8 @@ class JebolinAwalSeeder extends Seeder
 {
     public function run(): void
     {
+        app(KunciHalamanService::class)->sinkronkanDefault();
+
         $daftarJalur = [
             [
                 'slug' => 'cpns',
