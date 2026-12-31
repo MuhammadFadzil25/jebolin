@@ -19,8 +19,10 @@ if [ "$1" = "php-fpm" ]; then
     # Sinkronkan folder public (termasuk hasil build Vite terbaru) ke volume Caddy
     if [ -d /shared-public ]; then
         rm -rf /shared-public/build
-        cp -a /var/www/html/public/. /shared-public/
-        rm -f /shared-public/storage
+        find /var/www/html/public -mindepth 1 -maxdepth 1 ! -name storage -exec cp -a {} /shared-public/ \;
+        if [ -L /shared-public/storage ]; then
+            rm -f /shared-public/storage
+        fi
         mkdir -p /shared-public/storage
     fi
 
