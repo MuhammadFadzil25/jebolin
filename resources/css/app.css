@@ -1,0 +1,139 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+@theme {
+    --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-hero: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+    --font-headline: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    --font-space: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-mono-tech: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+    body {
+        font-family: var(--font-sans);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+.tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+mark.sorotan {
+    background-color: #fef08a;
+    color: #0f172a;
+    padding: 0 3px;
+    border-radius: 3px;
+}
+
+.font-hero {
+    font-family: var(--font-hero);
+}
+
+.font-script {
+    font-family: 'Dancing Script', cursive;
+}
+
+.font-nunito {
+    font-family: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-headline {
+    font-family: var(--font-headline);
+}
+
+/* Adaptive color tokens for logo-jebolin in light/dark mode */
+.logo-suffix-adaptive {
+    color: var(--aksen-terang);
+}
+.dark .logo-suffix-adaptive {
+    color: var(--aksen-gelap);
+}
+.logo-seg1-adaptive {
+    background-color: var(--aksen-terang);
+}
+.dark .logo-seg1-adaptive {
+    background-color: var(--aksen-gelap);
+}
+
+.font-space {
+    font-family: var(--font-space);
+}
+
+.font-mono-tech {
+    font-family: var(--font-mono-tech);
+}
+
+.text-outline-light {
+    -webkit-text-stroke: 1.5px #ffffff;
+    color: transparent;
+}
+
+.text-outline-dark {
+    -webkit-text-stroke: 1.5px #0b1528;
+    color: transparent;
+}
+
+/* SweetAlert2 Theme Override (Native Jebolin Feel) */
+.swal2-popup {
+    border-radius: 20px !important;
+    font-family: var(--font-sans) !important;
+    box-shadow: 0 28px 65px -20px rgba(15, 23, 42, 0.35) !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+}
+
+.swal2-title {
+    font-family: var(--font-display) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    font-size: 1.25rem !important;
+}
+
+.swal2-html-container {
+    font-size: 0.9rem !important;
+    line-height: 1.55 !important;
+}
+
+.swal2-confirm,
+.swal2-cancel {
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    padding: 0.65rem 1.25rem !important;
+}
+
+@keyframes jebolin-marquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-jebolin-marquee {
+    display: flex;
+    width: max-content;
+    animation: jebolin-marquee 40s linear infinite;
+}
+
+.animate-jebolin-marquee:hover {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-jebolin-marquee {
+        animation: none;
+    }
+}

@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jebolin — Prototipe Tryout Multi-Vertikal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui'],
+                        sans: ['Figtree', 'ui-sans-serif', 'system-ui'],
+                    }
+                }
+            }
+        }
+    </script>
+    <script defer src="https://unpkg.com/alpinejs@3.14.3/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+        body { font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; background-color: #F8FAFC; color: #0F172A; }
+        .tabular { font-variant-numeric: tabular-nums; }
+        mark.sorotan { background-color: #FEF08A; color: #0F172A; padding: 0 3px; border-radius: 3px; }
+    </style>
+</head>
+<body x-data="jebolinApp()" x-init="mulaiTimer()" class="min-h-screen antialiased">
+
+    <!-- Topbar Utama -->
+    <header x-show="!(tabAktif === 'cat' && modeFokus)" class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-6">
+                <button @click="tabAktif = 'beranda'" class="flex items-center gap-2.5 text-left">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-lg text-sm font-bold text-white transition-colors" :style="'background-color:' + jalurData.primer">J</span>
+                    <span class="font-display text-lg font-bold tracking-tight text-slate-900" x-text="jalurData.subBrand"></span>
+                </button>
+
+                <nav class="hidden items-center gap-1 md:flex" aria-label="Navigasi prototipe">
+                    <button @click="tabAktif = 'beranda'"
+                        class="rounded-lg px-3 py-2 text-sm font-semibold transition-colors"
+                        :class="tabAktif === 'beranda' ? 'bg-slate-100 text-slate-900' : 'text-slate-600 hover:text-slate-900'">
+                        Beranda Hero
+                    </button>
+                    <button @click="bukaCat()"
+                        class="rounded-lg px-3 py-2 text-sm font-semibold transition-colors"
+                        :class="tabAktif === 'cat' ? 'bg-slate-100 text-slate-900' : 'text-slate-600 hover:text-slate-900'">
+                        Simulasi CAT
+                    </button>
+                    <button @click="tabAktif = 'rapor'"
+                        class="rounded-lg px-3 py-2 text-sm font-semibold transition-colors"
+                        :class="tabAktif === 'rapor' ? 'bg-slate-100 text-slate-900' : 'text-slate-600 hover:text-slate-900'">
+                        Rapor &amp; Topper Time
+                    </button>
+                </nav>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button @click="modalQris = true"
+                    class="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm font-semibold text-slate-800 transition-colors hover:border-slate-300 hover:bg-slate-100">
+                    <svg class="h-4 w-4 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8"/><path d="M9.5 10.5c0-1.1 1.1-2 2.5-2s2.5.9 2.5 2-1.1 2-2.5 2-2.5.9-2.5 2 1.1 2 2.5 2 2.5-.9 2.5-2"/></svg>
+                    <span class="tabular" x-text="kredit + ' Kredit'"></span>
+                    <span class="text-xs font-medium text-slate-500">+ Top Up</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigasi mobile -->
+        <div class="flex border-t border-slate-100 px-4 py-2 md:hidden">
+            <button @click="tabAktif = 'beranda'" class="flex-1 rounded-md py-1.5 text-xs font-semibold" :class="tabAktif === 'beranda' ? 'bg-slate-100 text-slate-900' : 'text-slate-600'">Beranda</button>
+            <button @click="bukaCat()" class="flex-1 rounded-md py-1.5 text-xs font-semibold" :class="tabAktif === 'cat' ? 'bg-slate-100 text-slate-900' : 'text-slate-600'">Simulasi CAT</button>
+            <button @click="tabAktif = 'rapor'" class="flex-1 rounded-md py-1.5 text-xs font-semibold" :class="tabAktif === 'rapor' ? 'bg-slate-100 text-slate-900' : 'text-slate-600'">Rapor</button>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- TAB 1: BERANDA HERO DINAMIS                -->
+    <!-- ========================================== -->
+    <main x-show="tabAktif === 'beranda'" x-cloak>
+        <!-- Switcher Jalur Ujian -->
+        <div class="border-b border-slate-200 bg-white">
+            <div class="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
+                <template x-for="item in daftarJalur" :key="item.slug">
+                    <button @click="pilihJalur(item.slug)"
+                        class="whitespace-nowrap rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors"
+                        :style="jalurAktif === item.slug ? ('background-color:' + item.primer + '; color:#FFFFFF;') : ''"
+                        :class="jalurAktif === item.slug ? '' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'">
+                        <span x-text="item.label"></span>
+                    </button>
+                </template>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <section class="transition-colors duration-300" :style="'background-color:' + jalurData.primer">
+            <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8 lg:py-16">
+                <div class="lg:col-span-7">
+                    <h1 class="font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl" x-text="jalurData.judulHero"></h1>
+                    <p class="mt-4 text-base font-normal text-white/85" x-text="jalurData.metadata"></p>
+
+                    <div class="mt-8 flex flex-wrap items-center gap-4">
+                        <button @click="bukaCat()"
+                            class="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100">
+                            <span>Mulai Simulasi</span>
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                        </button>
+                        <button @click="bukaCat()" class="text-sm font-semibold text-white/90 underline underline-offset-4 hover:text-white">
+                            Tes Diagnostik 5 Menit (Gratis)
+                        </button>
+                    </div>
+
+                    <!-- Countdown Jadwal Resmi -->
+                    <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/15 bg-white/10 px-5 py-4 text-white">
+                        <div>
+                            <div class="text-sm font-semibold" x-text="jalurData.tahapBerikutnya"></div>
+                            <div class="mt-0.5 text-xs font-medium text-white/80" x-text="jalurData.tanggalTahap"></div>
+                        </div>
+                        <div class="font-display text-xl font-bold tabular" x-text="jalurData.countdown"></div>
+                    </div>
+                </div>
+
+                <!-- Kartu Skor Teratas -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                            <h2 class="font-display text-lg font-bold text-slate-900">Skor Teratas</h2>
+                            <span class="text-xs font-medium text-slate-500" x-text="jalurData.skalaSkor"></span>
+                        </div>
+                        <div class="divide-y divide-slate-100">
+                            <template x-for="(peserta, idx) in jalurData.peringkat" :key="peserta.nama">
+                                <div class="flex items-center justify-between py-3.5">
+                                    <div class="flex items-center gap-3">
+                                        <span class="flex h-7 w-7 items-center justify-center rounded-md text-xs font-semibold tabular"
+                                            :style="idx === 0 ? ('background-color:' + jalurData.aksen + '18; color:' + jalurData.aksen) : 'background-color:#F1F5F9; color:#334155'"
+                                            x-text="idx + 1"></span>
+                                        <div>
+                                            <div class="text-sm font-semibold text-slate-900" x-text="peserta.nama"></div>
+                                            <div class="text-xs font-medium text-slate-500" x-text="peserta.label"></div>
+                                        </div>
+                                    </div>
+                                    <div class="font-display text-base font-bold tabular text-slate-900" x-text="peserta.skor"></div>
+                                </div>
+                            </template>
+                        </div>
+                        <button @click="tabAktif = 'rapor'" class="mt-4 w-full rounded-lg border border-slate-200 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-50">
+                            Lihat Contoh Rapor &amp; Peringkat
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="h-1 w-full transition-colors duration-300" :style="'background-color:' + jalurData.aksen"></div>
+        </section>
+
+        <!-- Ringkasan Angka Faktual -->
+        <section class="border-b border-slate-200 bg-white">
+            <div class="mx-auto grid max-w-7xl grid-cols-2 divide-y divide-slate-100 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+                <div class="px-6 py-6">
+                    <div class="font-display text-2xl font-bold tabular text-slate-900">128.400</div>
+                    <div class="mt-1 text-sm font-medium text-slate-600">Sesi tryout selesai</div>
+                </div>
+                <div class="px-6 py-6">
+                    <div class="font-display text-2xl font-bold tabular text-slate-900">4.850</div>
+                    <div class="mt-1 text-sm font-medium text-slate-600">Bank soal terkurasi</div>
+                </div>
+                <div class="px-6 py-6">
+                    <div class="font-display text-2xl font-bold tabular text-slate-900">Rp2.000</div>
+                    <div class="mt-1 text-sm font-medium text-slate-600">Mulai per 1 kredit QRIS</div>
+                </div>
+                <div class="px-6 py-6">
+                    <div class="font-display text-2xl font-bold tabular text-slate-900">Top 1%</div>
+                    <div class="mt-1 text-sm font-medium text-slate-600">Pembanding waktu per soal</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daftar Paket Tryout -->
+        <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                    <h2 class="font-display text-2xl font-bold tracking-tight text-slate-900" x-text="'Paket ' + jalurData.label"></h2>
+                    <p class="mt-1 text-sm font-normal text-slate-600" x-text="jalurData.catatanPaket"></p>
+                </div>
+                <button @click="modalQris = true" class="text-sm font-semibold underline underline-offset-4" :style="'color:' + jalurData.aksen">
+                    Isi kredit via QRIS
+                </button>
+            </div>
+
+            <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                <template x-for="paket in jalurData.paket" :key="paket.judul">
+                    <article class="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 transition hover:border-slate-300">
+                        <div>
+                            <div class="flex items-start justify-between gap-3">
+                                <h3 class="font-display text-lg font-bold text-slate-900" x-text="paket.judul"></h3>
+                                <span class="whitespace-nowrap rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold tabular text-slate-700" x-text="paket.biaya"></span>
+                            </div>
+                            <p class="mt-1.5 text-sm font-medium text-slate-600" x-text="paket.ringkas"></p>
+                            <div class="mt-4 space-y-2 border-t border-slate-100 pt-4 text-sm text-slate-700">
+                                <template x-for="baris in paket.komposisi" :key="baris">
+                                    <div class="flex items-center justify-between">
+                                        <span class="font-normal text-slate-600" x-text="baris.split(':')[0]"></span>
+                                        <span class="font-medium tabular text-slate-900" x-text="baris.split(':')[1]"></span>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                        <button @click="bukaCat()"
+                            class="mt-6 w-full rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-95"
+                            :style="'background-color:' + jalurData.primer">
+                            Mulai Paket
+                        </button>
+                    </article>
+                </template>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: LAYAR SIMULASI CAT                  -->
+    <!-- ========================================== -->
+    <main x-show="tabAktif === 'cat'" x-cloak class="min-h-screen bg-slate-50">
+        <!-- Topbar CAT -->
+        <div class="sticky top-0 z-20 border-b border-slate-200 bg-white" :class="modeFokus ? '' : 'md:top-16'">
+            <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+                <div>
+                    <h2 class="font-display text-base font-bold text-slate-900 sm:text-lg">Simulasi CAT SKD — Paket Demo</h2>
+                    <div class="text-xs font-medium text-slate-500">Soal <span x-text="indexSoal + 1"></span> dari <span x-text="daftarSoal.length"></span> · Fitur coret opsi &amp; sorot kata kunci aktif</div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <div class="rounded-lg border px-3 py-1.5 font-display text-base font-bold tabular"
+                        :class="sisaDetik <= 60 ? 'border-red-200 bg-red-50 text-red-700' : 'border-slate-200 bg-slate-50 text-slate-900'"
+                        x-text="formatTimer(sisaDetik)"></div>
+                    <button @click="modeFokus = !modeFokus"
+                        class="hidden rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:inline-flex">
+                        <span x-text="modeFokus ? 'Keluar Fokus' : 'Mode Fokus'"></span>
+                    </button>
+                    <button @click="selesaikanUjian()"
+                        class="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-800">
+                        Selesai &amp; Analitik
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12 lg:px-8">
+            <!-- Panel Kiri: Soal -->
+            <section class="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="rounded-md px-2.5 py-1 text-xs font-semibold text-white" :style="'background-color:' + jalurData.primer" x-text="'No. ' + (indexSoal + 1)"></span>
+                        <span class="text-sm font-semibold text-slate-800" x-text="soalSaatIni.subtes + ' — ' + soalSaatIni.topik"></span>
+                    </div>
+                    <button @click="sorotAktif = !sorotAktif"
+                        class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition"
+                        :class="sorotAktif ? 'border-amber-300 bg-amber-50 text-amber-800' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+                        <span x-text="sorotAktif ? 'Sorotan Aktif' : 'Sorot Kata Kunci'"></span>
+                    </button>
+                </div>
+
+                <!-- Teks Soal -->
+                <div class="mt-5 text-base font-normal leading-relaxed text-slate-800" x-html="sorotAktif ? soalSaatIni.teksSorot : soalSaatIni.teks"></div>
+
+                <!-- Opsi Jawaban A-E -->
+                <div class="mt-6 space-y-2.5">
+                    <template x-for="(opsi, oIdx) in soalSaatIni.opsi" :key="opsi.label">
+                        <div class="flex items-stretch gap-2">
+                            <button @click="pilihJawaban(soalSaatIni.id, opsi.label)"
+                                class="flex flex-1 items-start gap-3 rounded-lg border px-4 py-3 text-left transition"
+                                :class="[
+                                    jawabanUser[soalSaatIni.id] === opsi.label
+                                        ? 'border-emerald-600 bg-emerald-50 text-slate-900'
+                                        : 'border-slate-200 bg-white text-slate-800 hover:border-slate-300 hover:bg-slate-50',
+                                    isDicoret(soalSaatIni.id, opsi.label) ? 'opacity-50' : ''
+                                ]">
+                                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-semibold"
+                                    :class="jawabanUser[soalSaatIni.id] === opsi.label ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-700'"
+                                    x-text="opsi.label"></span>
+                                <span class="text-sm leading-relaxed"
+                                    :class="isDicoret(soalSaatIni.id, opsi.label) ? 'line-through text-slate-500' : ''"
+                                    x-text="opsi.teks"></span>
+                            </button>
+                            <button @click="toggleCoret(soalSaatIni.id, opsi.label)"
+                                :title="isDicoret(soalSaatIni.id, opsi.label) ? 'Batalkan coretan' : 'Coret opsi'"
+                                class="flex w-11 shrink-0 items-center justify-center rounded-lg border transition"
+                                :class="isDicoret(soalSaatIni.id, opsi.label) ? 'border-slate-400 bg-slate-200 text-slate-800' : 'border-slate-200 bg-white text-slate-400 hover:border-slate-300 hover:text-slate-700'">
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4H9a3 3 0 0 0-2.83 4"/><path d="M14 12a4 4 0 0 1 0 8H6"/><line x1="4" x2="20" y1="12" y2="12"/></svg>
+                            </button>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Navigasi Bawah Soal -->
+                <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
+                    <button @click="pindahSoal(indexSoal - 1)" :disabled="indexSoal === 0"
+                        class="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40">
+                        Sebelumnya
+                    </button>
+
+                    <button @click="toggleRagu(soalSaatIni.id)"
+                        class="inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold transition"
+                        :class="raguUser[soalSaatIni.id] ? 'border-amber-400 bg-amber-100 text-amber-900' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
+                        <span x-text="raguUser[soalSaatIni.id] ? 'Ditandai Ragu' : 'Ragu-Ragu'"></span>
+                    </button>
+
+                    <button x-show="indexSoal < daftarSoal.length - 1" @click="pindahSoal(indexSoal + 1)"
+                        class="rounded-lg px-4 py-2 text-sm font-semibold text-white transition hover:opacity-95"
+                        :style="'background-color:' + jalurData.primer">
+                        Berikutnya
+                    </button>
+                    <button x-show="indexSoal === daftarSoal.length - 1" @click="selesaikanUjian()"
+                        class="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-800">
+                        Kumpulkan Jawaban
+                    </button>
+                </div>
+            </section>
+
+            <!-- Panel Kanan: Navigasi Nomor -->
+            <aside class="space-y-4 lg:col-span-4">
+                <div class="rounded-xl border border-slate-200 bg-white p-5">
+                    <h3 class="font-display text-base font-bold text-slate-900">Navigasi Nomor</h3>
+                    <div class="mt-4 grid grid-cols-5 gap-2">
+                        <template x-for="(s, idx) in daftarSoal" :key="s.id">
+                            <button @click="pindahSoal(idx)"
+                                class="flex h-11 items-center justify-center rounded-lg border text-sm font-semibold tabular transition"
+                                :class="kelasNomor(s.id, idx)"
+                                x-text="idx + 1"></button>
+                        </template>
+                    </div>
+
+                    <div class="mt-5 grid grid-cols-3 gap-2 border-t border-slate-100 pt-4 text-xs font-medium text-slate-600">
+                        <div class="flex items-center gap-1.5"><span class="h-3 w-3 rounded bg-emerald-600"></span> Dijawab (<span class="tabular" x-text="jumlahDijawab"></span>)</div>
+                        <div class="flex items-center gap-1.5"><span class="h-3 w-3 rounded bg-amber-400"></span> Ragu (<span class="tabular" x-text="jumlahRagu"></span>)</div>
+                        <div class="flex items-center gap-1.5"><span class="h-3 w-3 rounded border border-slate-300 bg-white"></span> Kosong (<span class="tabular" x-text="daftarSoal.length - jumlahDijawab"></span>)</div>
+                    </div>
+                </div>
+
+                <div class="rounded-xl border border-slate-200 bg-white p-5">
+                    <div class="text-sm font-semibold text-slate-900">Petunjuk singkat</div>
+                    <p class="mt-2 text-xs font-normal leading-relaxed text-slate-600">Gunakan ikon garis di samping kanan setiap pilihan untuk mencoret opsi yang pasti salah, dan tombol Sorot Kata Kunci untuk menandai bagian penting pada soal bacaan.</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: RAPOR, TOPPER TIME & KARTU SHARE    -->
+    <!-- ========================================== -->
+    <main x-show="tabAktif === 'rapor'" x-cloak class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+                <h1 class="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Rapor Analitik &amp; Topper Time</h1>
+                <p class="mt-1 text-sm font-normal text-slate-600" x-text="sudahSubmit ? 'Dihitung langsung dari jawaban simulasi Anda barusan.' : 'Menampilkan contoh evaluasi realistis. Kerjakan Simulasi CAT untuk menghitung jawaban Anda sendiri.'"></p>
+            </div>
+            <button @click="bukaCat()" class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-slate-50">
+                Ulangi Simulasi
+            </button>
+        </div>
+
+        <!-- Ringkasan Skor KPI -->
+        <section class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-xl border border-slate-200 bg-white p-5">
+                <div class="text-sm font-medium text-slate-600">Total Skor</div>
+                <div class="mt-2 flex items-baseline gap-2">
+                    <span class="font-display text-3xl font-bold tabular text-slate-900" x-text="hasilRapor.total"></span>
+                    <span class="text-sm font-medium text-slate-500" x-text="'/ ' + hasilRapor.maks"></span>
+                </div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-5">
+                <div class="text-sm font-medium text-slate-600">Status Ambang Batas</div>
+                <div class="mt-2 font-display text-xl font-bold" :class="hasilRapor.lulus ? 'text-emerald-700' : 'text-red-700'" x-text="hasilRapor.lulus ? 'Lulus Passing Grade' : 'Belum Lulus PG'"></div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-5">
+                <div class="text-sm font-medium text-slate-600">Posisi Persentil</div>
+                <div class="mt-2 font-display text-3xl font-bold tabular text-slate-900" x-text="'Top ' + hasilRapor.persentil + '%'"></div>
+            </div>
+            <div class="rounded-xl border border-slate-200 bg-white p-5">
+                <div class="text-sm font-medium text-slate-600">Kelemahan Terdeteksi</div>
+                <div class="mt-2 font-display text-xl font-bold text-slate-900" x-text="hasilRapor.topikLemah"></div>
+            </div>
+        </section>
+
+        <div class="mt-6 grid gap-6 lg:grid-cols-12">
+            <!-- Kolom Kiri: Subtes + Topper Time + Auto Drill -->
+            <div class="space-y-6 lg:col-span-8">
+                <!-- Rincian Subtes -->
+                <section class="rounded-xl border border-slate-200 bg-white p-6">
+                    <h2 class="font-display text-lg font-bold text-slate-900">Capaian per Subtes</h2>
+                    <div class="mt-5 grid gap-5 sm:grid-cols-3">
+                        <template x-for="sub in hasilRapor.subtes" :key="sub.nama">
+                            <div class="rounded-lg border border-slate-100 bg-slate-50 p-4">
+                                <div class="flex items-center justify-between text-sm">
+                                    <span class="font-semibold text-slate-800" x-text="sub.nama"></span>
+                                    <span class="text-xs font-medium" :class="sub.skor >= sub.pg ? 'text-emerald-700' : 'text-red-700'" x-text="sub.skor >= sub.pg ? 'Aman' : 'Kurang'"></span>
+                                </div>
+                                <div class="mt-2 font-display text-2xl font-bold tabular text-slate-900" x-text="sub.skor"></div>
+                                <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200">
+                                    <div class="h-full rounded-full transition-all" :class="sub.skor >= sub.pg ? 'bg-emerald-600' : 'bg-red-600'" :style="'width:' + Math.min(100, Math.round((sub.skor / sub.maks) * 100)) + '%'"></div>
+                                </div>
+                                <div class="mt-2 text-xs font-medium text-slate-500" x-text="'PG ' + sub.pg + ' · Maks ' + sub.maks"></div>
+                            </div>
+                        </template>
+                    </div>
+                </section>
+
+                <!-- Tabel Topper Time vs Your Time & Skip Analysis -->
+                <section class="rounded-xl border border-slate-200 bg-white p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="font-display text-lg font-bold text-slate-900">Waktu Anda vs Top 1% &amp; Analisis Skip</h2>
+                        <span class="text-xs font-medium text-slate-500">Perbandingan per nomor soal</span>
+                    </div>
+
+                    <div class="mt-4 overflow-x-auto">
+                        <table class="w-full min-w-[600px] text-left text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-xs font-medium text-slate-500">
+                                    <th class="pb-3 pr-4">No &amp; Topik</th>
+                                    <th class="pb-3 pr-4">Waktu Anda</th>
+                                    <th class="pb-3 pr-4">Rata-rata Top 1%</th>
+                                    <th class="pb-3 pr-4">Benar / Lewati</th>
+                                    <th class="pb-3">Evaluasi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <template x-for="baris in hasilRapor.analitikSoal" :key="baris.no">
+                                    <tr>
+                                        <td class="py-3.5 pr-4">
+                                            <div class="font-semibold text-slate-900" x-text="'#' + baris.no + ' · ' + baris.subtes"></div>
+                                            <div class="text-xs font-normal text-slate-500" x-text="baris.topik"></div>
+                                        </td>
+                                        <td class="py-3.5 pr-4 font-semibold tabular text-slate-900" x-text="baris.waktuAnda + ' dtk'"></td>
+                                        <td class="py-3.5 pr-4 tabular text-slate-600" x-text="baris.waktuTopper + ' dtk'"></td>
+                                        <td class="py-3.5 pr-4 tabular text-slate-600" x-text="baris.persenBenar + '% / ' + baris.persenLewati + '%'"></td>
+                                        <td class="py-3.5">
+                                            <span class="inline-flex rounded-md px-2.5 py-1 text-xs font-semibold" :class="kelasEvaluasi(baris.evaluasi)" x-text="baris.evaluasi"></span>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Buku Kesalahan & Auto-Drill -->
+                <section class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-6">
+                    <div>
+                        <h2 class="font-display text-lg font-bold text-slate-900">Buku Kesalahan &amp; Auto-Drill</h2>
+                        <p class="mt-1 text-sm font-normal text-slate-600" x-text="'Tersimpan ' + hasilRapor.jumlahKesalahan + ' soal prioritas untuk diulang dengan fokus pada ' + hasilRapor.topikLemah + '.'"></p>
+                    </div>
+                    <button @click="bukaCat()" class="rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-95" :style="'background-color:' + jalurData.primer">
+                        Latih 15 Soal Kelemahan
+                    </button>
+                </section>
+            </div>
+
+            <!-- Kolom Kanan: Kartu Rapor Shareable -->
+            <aside class="lg:col-span-4">
+                <div class="rounded-xl border border-slate-200 bg-white p-5">
+                    <h2 class="font-display text-base font-bold text-slate-900">Kartu Rapor Shareable</h2>
+                    <div class="mt-4 overflow-hidden rounded-2xl p-6 text-white" :style="'background-color:' + jalurData.primer">
+                        <div class="flex items-center justify-between">
+                            <span class="font-display text-base font-bold" x-text="jalurData.subBrand"></span>
+                            <span class="text-xs font-medium text-white/75" x-text="jalurData.label"></span>
+                        </div>
+
+                        <div class="mt-8">
+                            <div class="text-xs font-medium text-white/75">Skor Simulasi</div>
+                            <div class="mt-1 font-display text-5xl font-bold tabular" x-text="hasilRapor.total"></div>
+                            <div class="mt-2 inline-flex rounded-md bg-white/15 px-2.5 py-1 text-xs font-semibold" x-text="hasilRapor.lulus ? 'Lulus Passing Grade' : 'Perlu Penguatan'"></div>
+                        </div>
+
+                        <div class="mt-8 grid grid-cols-3 gap-2 border-t border-white/15 pt-4 text-center">
+                            <template x-for="sub in hasilRapor.subtes" :key="sub.nama">
+                                <div>
+                                    <div class="text-xs font-medium text-white/70" x-text="sub.nama"></div>
+                                    <div class="mt-0.5 font-display text-lg font-bold tabular" x-text="sub.skor"></div>
+                                </div>
+                            </template>
+                        </div>
+
+                        <div class="mt-8 flex items-center justify-between border-t border-white/15 pt-4 text-xs font-medium text-white/75">
+                            <span x-text="'Persentil Top ' + hasilRapor.persentil + '%'"></span>
+                            <span>jebolin.com</span>
+                        </div>
+                    </div>
+
+                    <button @click="salinRingkasan()"
+                        class="mt-4 w-full rounded-lg border border-slate-200 py-2.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-50">
+                        <span x-text="teksSalin"></span>
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- MODAL TOP-UP KREDIT QRIS                   -->
+    <!-- ========================================== -->
+    <div x-show="modalQris" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" @click.self="modalQris = false">
+        <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                <h2 class="font-display text-lg font-bold text-slate-900">Isi Kredit via QRIS</h2>
+                <button @click="modalQris = false" class="rounded-lg p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-800">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="mt-4 grid grid-cols-3 gap-2.5">
+                <template x-for="opsi in opsiKredit" :key="opsi.harga">
+                    <button @click="pilihanKredit = opsi"
+                        class="rounded-xl border p-3 text-left transition"
+                        :class="pilihanKredit.harga === opsi.harga ? 'border-slate-900 bg-slate-50' : 'border-slate-200 hover:border-slate-300'">
+                        <div class="font-display text-base font-bold tabular text-slate-900" x-text="opsi.jumlah + ' Kredit'"></div>
+                        <div class="mt-1 text-xs font-medium text-slate-600 tabular" x-text="opsi.labelHarga"></div>
+                    </button>
+                </template>
+            </div>
+
+            <!-- Pratinjau QRIS -->
+            <div class="mt-5 flex flex-col items-center rounded-xl border border-slate-200 bg-slate-50 p-5">
+                <svg class="h-36 w-36 rounded-lg bg-white p-2" viewBox="0 0 120 120" fill="#0F172A" aria-label="Simulasi kode QRIS">
+                    <rect x="8" y="8" width="28" height="28" rx="2"/><rect x="13" y="13" width="18" height="18" fill="#FFF"/><rect x="17" y="17" width="10" height="10"/>
+                    <rect x="84" y="8" width="28" height="28" rx="2"/><rect x="89" y="13" width="18" height="18" fill="#FFF"/><rect x="93" y="17" width="10" height="10"/>
+                    <rect x="8" y="84" width="28" height="28" rx="2"/><rect x="13" y="89" width="18" height="18" fill="#FFF"/><rect x="17" y="93" width="10" height="10"/>
+                    <rect x="44" y="10" width="6" height="6"/><rect x="56" y="10" width="6" height="12"/><rect x="68" y="16" width="8" height="6"/>
+                    <rect x="44" y="28" width="14" height="6"/><rect x="66" y="28" width="10" height="10"/>
+                    <rect x="10" y="46" width="12" height="6"/><rect x="28" y="46" width="6" height="14"/><rect x="42" y="42" width="10" height="10"/>
+                    <rect x="58" y="46" width="16" height="6"/><rect x="82" y="44" width="10" height="12"/><rect x="100" y="46" width="12" height="8"/>
+                    <rect x="14" y="62" width="8" height="12"/><rect x="40" y="60" width="6" height="16"/><rect x="52" y="64" width="12" height="8"/>
+                    <rect x="72" y="62" width="12" height="12"/><rect x="92" y="66" width="18" height="6"/>
+                    <rect x="46" y="86" width="12" height="6"/><rect x="66" y="84" width="8" height="16"/><rect x="82" y="88" width="10" height="10"/>
+                    <rect x="98" y="84" width="14" height="8"/><rect x="46" y="100" width="14" height="10"/><rect x="82" y="104" width="28" height="6"/>
+                </svg>
+                <div class="mt-3 text-sm font-semibold tabular text-slate-900" x-text="'Total bayar ' + pilihanKredit.labelHarga"></div>
+                <div class="mt-0.5 text-xs font-medium text-slate-500">Simulasi prototipe — tanpa penarikan dana nyata</div>
+            </div>
+
+            <button @click="konfirmasiQris()" class="mt-5 w-full rounded-lg py-2.5 text-sm font-semibold text-white transition hover:opacity-95" :style="'background-color:' + jalurData.primer">
+                Simulasikan Pembayaran Berhasil
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function jebolinApp() {
+            const daftarJalur = [
+                {
+                    slug: 'cpns',
+                    label: 'CPNS / SKD',
+                    subBrand: 'Jebol ASN',
+                    primer: '#0F294A',
+                    aksen: '#15803D',
+                    judulHero: 'Simulasi CAT SKD seperti ujian asli',
+                    metadata: '110 soal, 100 menit — TWK, TIU, TKP sesuai ambang batas terbaru',
+                    tahapBerikutnya: 'Seleksi Kompetensi Dasar (SKD)',
+                    tanggalTahap: 'Jadwal resmi diperbarui mengikuti pengumuman BKN',
+                    countdown: '14 Hari lagi',
+                    skalaSkor: 'Skor maks 550',
+                    catatanPaket: 'Dilengkapi coret opsi, evaluasi ragu-ragu, dan pembanding waktu Top 1%.',
+                    peringkat: [
+                        { nama: 'Ma***a Pu**i', label: 'Tryout SKD 1', skor: '545' },
+                        { nama: 'Ri***y Pr***a', label: 'Tryout SKD 1', skor: '538' },
+                        { nama: 'Si**i Ra***a', label: 'Tryout SKD 2', skor: '531' },
+                        { nama: 'Di***a Sa***i', label: 'Tryout SKD 1', skor: '524' },
+                        { nama: 'Al***n Le**i', label: 'Tryout SKD 3', skor: '517' }
+                    ],
+                    paket: [
+                        { judul: 'Tryout SKD 1', biaya: '1 Kredit', ringkas: '110 soal · 100 menit', komposisi: ['TWK: 30 soal (PG 65)', 'TIU: 35 soal (PG 80)', 'TKP: 45 soal (PG 166)'] },
+                        { judul: 'Tryout SKD 2', biaya: '1 Kredit', ringkas: '110 soal · 100 menit', komposisi: ['TWK: 30 soal (PG 65)', 'TIU: 35 soal (PG 80)', 'TKP: 45 soal (PG 166)'] },
+                        { judul: 'Diagnostik Cepat', biaya: 'Gratis', ringkas: '10 soal · 5 menit', komposisi: ['TWK: 3 soal', 'TIU: 4 soal', 'TKP: 3 soal'] }
+                    ]
+                },
+                {
+                    slug: 'bumn',
+                    label: 'BUMN',
+                    subBrand: 'Jebol BUMN',
+                    primer: '#0B4F8A',
+                    aksen: '#0D9488',
+                    judulHero: 'Latihan TKD, AKHLAK & Inggris RBB',
+                    metadata: 'Simulasi bertimer ketat per sesi sesuai format Rekrutmen Bersama BUMN',
+                    tahapBerikutnya: 'Tes Online Tahap 1 RBB',
+                    tanggalTahap: 'TKD, Core Values AKHLAK, dan Wawasan Kebangsaan',
+                    countdown: '22 Hari lagi',
+                    skalaSkor: 'Indeks nilai 100',
+                    catatanPaket: 'Dilengkapi analisis kecepatan pengerjaan dan pembahasan jebakan AKHLAK.',
+                    peringkat: [
+                        { nama: 'Na***a Az**a', label: 'Paket RBB 1', skor: '94.5' },
+                        { nama: 'Fa***r Nu**o', label: 'Paket RBB 1', skor: '92.0' },
+                        { nama: 'Ke***n Wi**a', label: 'Paket RBB 2', skor: '89.5' },
+                        { nama: 'Ta***a Pu**i', label: 'Paket RBB 1', skor: '88.0' },
+                        { nama: 'Ar***a Pr**a', label: 'Paket RBB 2', skor: '86.5' }
+                    ],
+                    paket: [
+                        { judul: 'RBB Tahap 1 — Paket A', biaya: '1 Kredit', ringkas: '100 soal · 73 menit', komposisi: ['TKD: 60 soal', 'AKHLAK: 25 soal', 'Wawasan Kebangsaan: 15 soal'] },
+                        { judul: 'Bahasa Inggris & Agility', biaya: '1 Kredit', ringkas: '85 soal · 65 menit', komposisi: ['Reading & Structure: 50 soal', 'Learning Agility: 35 soal', 'Timer: Per sesi'] },
+                        { judul: 'Diagnostik RBB', biaya: 'Gratis', ringkas: '10 soal · 5 menit', komposisi: ['TKD: 5 soal', 'AKHLAK: 3 soal', 'Inggris: 2 soal'] }
+                    ]
+                },
+                {
+                    slug: 'pppk',
+                    label: 'PPPK',
+                    subBrand: 'Jebol PPPK',
+                    primer: '#312E81',
+                    aksen: '#D97706',
+                    judulHero: 'Simulasi CAT PPPK lintas formasi',
+                    metadata: 'Teknis, Manajerial, Sosiokultural, dan Wawancara berbasis kisi-kisi terbaru',
+                    tahapBerikutnya: 'Seleksi Kompetensi PPPK',
+                    tanggalTahap: 'Fokus formasi Guru, Tenaga Kesehatan, dan Teknis',
+                    countdown: '30 Hari lagi',
+                    skalaSkor: 'Skor maks 670',
+                    catatanPaket: 'Dilengkapi pembahasan manajerial & sosiokultural yang ringkas.',
+                    peringkat: [
+                        { nama: 'He***i Su**a', label: 'PPPK Teknis 1', skor: '618' },
+                        { nama: 'Yu***i Ha**i', label: 'PPPK Guru 1', skor: '605' },
+                        { nama: 'Ra***a Fi**i', label: 'PPPK Nakes 1', skor: '598' },
+                        { nama: 'De***y Ma**a', label: 'PPPK Teknis 2', skor: '590' },
+                        { nama: 'Ir***n Sa**i', label: 'PPPK Teknis 1', skor: '584' }
+                    ],
+                    paket: [
+                        { judul: 'PPPK Teknis Umum', biaya: '1 Kredit', ringkas: '145 soal · 130 menit', komposisi: ['Teknis: 90 soal', 'Manajerial & Sosiokultural: 45 soal', 'Wawancara: 10 soal'] },
+                        { judul: 'PPPK Manajerial Fokus', biaya: '1 Kredit', ringkas: '45 soal · 40 menit', komposisi: ['Manajerial: 25 soal', 'Sosiokultural: 20 soal', 'Skala: 1 sampai 4'] },
+                        { judul: 'Diagnostik PPPK', biaya: 'Gratis', ringkas: '10 soal · 5 menit', komposisi: ['Manajerial: 4 soal', 'Sosiokultural: 3 soal', 'Wawancara: 3 soal'] }
+                    ]
+                },
+                {
+                    slug: 'kedinasan',
+                    label: 'Kedinasan',
+                    subBrand: 'Jebol Kedinasan',
+                    primer: '#7F1D1D',
+                    aksen: '#B45309',
+                    judulHero: 'Latihan SKD STAN, STIS & IPDN',
+                    metadata: '110 soal, 100 menit — target skor tinggi untuk persaingan kuota ketat',
+                    tahapBerikutnya: 'SKD Sekolah Kedinasan',
+                    tanggalTahap: 'Simulasi persaingan per instansi & wilayah domisili',
+                    countdown: '45 Hari lagi',
+                    skalaSkor: 'Skor maks 550',
+                    catatanPaket: 'Disertai estimasi jarak skor terhadap rata-rata aman instansi tujuan.',
+                    peringkat: [
+                        { nama: 'Gh***a Ra**a', label: 'SKD Kedinasan 1', skor: '536' },
+                        { nama: 'Ba***u Wi**o', label: 'SKD Kedinasan 1', skor: '529' },
+                        { nama: 'Ci***a De**i', label: 'SKD Kedinasan 2', skor: '521' },
+                        { nama: 'Za***i Ak**r', label: 'SKD Kedinasan 1', skor: '515' },
+                        { nama: 'Nu***l Hi**h', label: 'SKD Kedinasan 3', skor: '510' }
+                    ],
+                    paket: [
+                        { judul: 'SKD Kedinasan 1', biaya: '1 Kredit', ringkas: '110 soal · 100 menit', komposisi: ['TWK: 30 soal', 'TIU: 35 soal', 'TKP: 45 soal'] },
+                        { judul: 'Drill TIU Cepat', biaya: '1 Kredit', ringkas: '35 soal · 30 menit', komposisi: ['Berhitung: 12 soal', 'Silogisme: 11 soal', 'Figural: 12 soal'] },
+                        { judul: 'Diagnostik Kedinasan', biaya: 'Gratis', ringkas: '10 soal · 5 menit', komposisi: ['TWK: 3 soal', 'TIU: 4 soal', 'TKP: 3 soal'] }
+                    ]
+                },
+                {
+                    slug: 'utbk',
+                    label: 'UTBK / PTN',
+                    subBrand: 'Jebol PTN',
+                    primer: '#3B0764',
+                    aksen: '#0284C7',
+                    judulHero: 'Tryout UTBK-SNBT dengan skor IRT',
+                    metadata: '7 subtes skolastik & literasi dengan bobot soal adaptif',
+                    tahapBerikutnya: 'UTBK-SNBT Gelombang 1',
+                    tanggalTahap: 'Penilaian IRT berbasis tingkat kesulitan soal nasional',
+                    countdown: '38 Hari lagi',
+                    skalaSkor: 'Skor IRT maks 1000',
+                    catatanPaket: 'Dilengkapi pemetaan subtopik terlemah untuk mengejar PTN pilihan.',
+                    peringkat: [
+                        { nama: 'Ad***a Pr**a', label: 'TO SNBT 1', skor: '842' },
+                        { nama: 'Na***a Sa**i', label: 'TO SNBT 1', skor: '831' },
+                        { nama: 'Ra***i Ha**m', label: 'TO SNBT 2', skor: '819' },
+                        { nama: 'Pu***i Ay**u', label: 'TO SNBT 1', skor: '808' },
+                        { nama: 'Re***a Ku**a', label: 'TO SNBT 2', skor: '796' }
+                    ],
+                    paket: [
+                        { judul: 'Tryout SNBT Lengkap 1', biaya: '2 Kredit', ringkas: '7 subtes · 195 menit', komposisi: ['TPS: 4 subtes', 'Literasi: 2 subtes', 'Penalaran Matematika: 1 subtes'] },
+                        { judul: 'Fokus Penalaran Matematika', biaya: '1 Kredit', ringkas: '20 soal · 30 menit', komposisi: ['Aljabar & Data: 10 soal', 'Geometri & Peluang: 10 soal', 'Skoring: IRT'] },
+                        { judul: 'Diagnostik SNBT', biaya: 'Gratis', ringkas: '10 soal · 8 menit', komposisi: ['Penalaran Umum: 4 soal', 'Literasi: 3 soal', 'Kuantitatif: 3 soal'] }
+                    ]
+                }
+            ];
+
+            const daftarSoal = [
+                {
+                    id: 1, subtes: 'TWK', topik: 'Pilar Negara & Konstitusi', tipe: 'biner', benar: 'C', waktuTopper: 28, persenBenar: 71, persenLewati: 8,
+                    teks: 'Dalam sistem ketatanegaraan Indonesia pasca-amandemen UUD 1945, kewenangan untuk memutus sengketa hasil pemilihan umum berada pada lembaga ...',
+                    teksSorot: 'Dalam sistem ketatanegaraan Indonesia pasca-amandemen UUD 1945, kewenangan untuk <mark class="sorotan">memutus sengketa hasil pemilihan umum</mark> berada pada lembaga ...',
+                    opsi: [
+                        { label: 'A', teks: 'Mahkamah Agung' },
+                        { label: 'B', teks: 'Komisi Yudisial' },
+                        { label: 'C', teks: 'Mahkamah Konstitusi' },
+                        { label: 'D', teks: 'Dewan Perwakilan Rakyat' },
+                        { label: 'E', teks: 'Badan Pengawas Pemilu' }
+                    ]
+                },
+                {
+                    id: 2, subtes: 'TIU', topik: 'Silogisme', tipe: 'biner', benar: 'D', waktuTopper: 34, persenBenar: 54, persenLewati: 19,
+                    teks: 'Semua pegawai yang lulus seleksi administrasi mengikuti ujian CAT. Sebagian peserta ujian CAT datang dari luar provinsi. Simpulan yang tepat adalah ...',
+                    teksSorot: '<mark class="sorotan">Semua</mark> pegawai yang lulus seleksi administrasi mengikuti ujian CAT. <mark class="sorotan">Sebagian</mark> peserta ujian CAT datang dari luar provinsi. Simpulan yang tepat adalah ...',
+                    opsi: [
+                        { label: 'A', teks: 'Semua peserta ujian CAT lulus seleksi administrasi' },
+                        { label: 'B', teks: 'Semua pegawai yang datang dari luar provinsi lulus seleksi administrasi' },
+                        { label: 'C', teks: 'Tidak ada peserta dari luar provinsi yang mengikuti ujian CAT' },
+                        { label: 'D', teks: 'Sebagian peserta ujian CAT mungkin berasal dari dalam provinsi' },
+                        { label: 'E', teks: 'Hanya pegawai dari luar provinsi yang mengikuti ujian CAT' }
+                    ]
+                },
+                {
+                    id: 3, subtes: 'TIU', topik: 'Deret Angka', tipe: 'biner', benar: 'B', waktuTopper: 25, persenBenar: 48, persenLewati: 31,
+                    teks: 'Tentukan bilangan berikutnya pada deret berikut: 4, 7, 13, 25, 49, ...',
+                    teksSorot: 'Tentukan bilangan berikutnya pada deret berikut: <mark class="sorotan">4, 7, 13, 25, 49, ...</mark>',
+                    opsi: [
+                        { label: 'A', teks: '89' },
+                        { label: 'B', teks: '97' },
+                        { label: 'C', teks: '95' },
+                        { label: 'D', teks: '101' },
+                        { label: 'E', teks: '85' }
+                    ]
+                },
+                {
+                    id: 4, subtes: 'TKP', topik: 'Pelayanan Publik', tipe: 'tkp', waktuTopper: 38, persenBenar: 66, persenLewati: 5,
+                    skorOpsi: { A: 2, B: 5, C: 4, D: 1, E: 3 },
+                    teks: 'Lima menit sebelum jam tutup loket, seorang warga lanjut usia datang membawa berkas permohonan yang belum lengkap sementara ia menempuh perjalanan jauh. Sikap Anda adalah ...',
+                    teksSorot: 'Lima menit sebelum jam tutup loket, seorang <mark class="sorotan">warga lanjut usia</mark> datang membawa <mark class="sorotan">berkas belum lengkap</mark> setelah perjalanan jauh. Sikap Anda adalah ...',
+                    opsi: [
+                        { label: 'A', teks: 'Menolak dengan sopan dan meminta datang kembali besok pagi' },
+                        { label: 'B', teks: 'Membantu memeriksa seluruh berkas yang kurang, mencatat daftar perbaikannya, dan memberi solusi jadwal prioritas berikutnya' },
+                        { label: 'C', teks: 'Menerima berkas sementara tanpa catatan agar warga tidak kecewa' },
+                        { label: 'D', teks: 'Meminta petugas keamanan mengarahkan warga ke papan pengumuman' },
+                        { label: 'E', teks: 'Menyarankan warga mencari bantuan di kantor lain yang masih buka' }
+                    ]
+                },
+                {
+                    id: 5, subtes: 'TKP', topik: 'Profesionalisme', tipe: 'tkp', waktuTopper: 32, persenBenar: 62, persenLewati: 7,
+                    skorOpsi: { A: 3, B: 1, C: 2, D: 5, E: 4 },
+                    teks: 'Atasan Anda meminta laporan evaluasi diselesaikan hari ini, padahal data dari divisi lain baru masuk 60% dan Anda menemukan kejanggalan angka. Langkah Anda adalah ...',
+                    teksSorot: 'Atasan meminta laporan <mark class="sorotan">hari ini</mark>, data baru masuk 60%, dan ditemukan <mark class="sorotan">kejanggalan angka</mark>. Langkah Anda adalah ...',
+                    opsi: [
+                        { label: 'A', teks: 'Tetap mengirim laporan lengkap menggunakan angka perkiraan pribadi' },
+                        { label: 'B', teks: 'Menunda laporan tanpa memberi kabar kepada atasan' },
+                        { label: 'C', teks: 'Menyalahkan divisi lain secara terbuka di grup kerja' },
+                        { label: 'D', teks: 'Segera mengonfirmasi kejanggalan ke divisi terkait dan melaporkan progres transparan beserta estimasi waktu penyelesaian kepada atasan' },
+                        { label: 'E', teks: 'Mengirimkan data 60% yang ada tanpa catatan verifikasi' }
+                    ]
+                }
+            ];
+
+            return {
+                tabAktif: 'beranda',
+                jalurAktif: 'cpns',
+                daftarJalur,
+                daftarSoal,
+                indexSoal: 0,
+                sorotAktif: false,
+                modeFokus: false,
+                kredit: 1,
+                modalQris: false,
+                opsiKredit: [
+                    { jumlah: 3, harga: 5000, labelHarga: 'Rp5.000' },
+                    { jumlah: 7, harga: 10000, labelHarga: 'Rp10.000' },
+                    { jumlah: 20, harga: 25000, labelHarga: 'Rp25.000' }
+                ],
+                pilihanKredit: { jumlah: 7, harga: 10000, labelHarga: 'Rp10.000' },
+                jawabanUser: {},
+                raguUser: {},
+                dicoretUser: {},
+                waktuPerSoal: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+                sisaDetik: 600,
+                timerHandle: null,
+                sudahSubmit: false,
+                teksSalin: 'Salin Ringkasan untuk Threads / X',
+                hasilRapor: {
+                    total: 422,
+                    maks: 550,
+                    lulus: true,
+                    persentil: 12,
+                    topikLemah: 'TIU — Deret Angka',
+                    jumlahKesalahan: 12,
+                    subtes: [
+                        { nama: 'TWK', skor: 105, pg: 65, maks: 150 },
+                        { nama: 'TIU', skor: 125, pg: 80, maks: 175 },
+                        { nama: 'TKP', skor: 192, pg: 166, maks: 225 }
+                    ],
+                    analitikSoal: [
+                        { no: 1, subtes: 'TWK', topik: 'Pilar Negara & Konstitusi', waktuAnda: 24, waktuTopper: 28, persenBenar: 71, persenLewati: 8, evaluasi: 'Tepat' },
+                        { no: 2, subtes: 'TIU', topik: 'Silogisme', waktuAnda: 8, waktuTopper: 34, persenBenar: 54, persenLewati: 19, evaluasi: 'Ceroboh' },
+                        { no: 3, subtes: 'TIU', topik: 'Deret Angka', waktuAnda: 78, waktuTopper: 25, persenBenar: 48, persenLewati: 31, evaluasi: 'Buang Waktu' },
+                        { no: 4, subtes: 'TKP', topik: 'Pelayanan Publik', waktuAnda: 35, waktuTopper: 38, persenBenar: 66, persenLewati: 5, evaluasi: 'Tepat' },
+                        { no: 5, subtes: 'TKP', topik: 'Profesionalisme', waktuAnda: 41, waktuTopper: 32, persenBenar: 62, persenLewati: 7, evaluasi: 'Salah Konsep' }
+                    ]
+                },
+
+                get jalurData() {
+                    return this.daftarJalur.find(j => j.slug === this.jalurAktif) || this.daftarJalur[0];
+                },
+                get soalSaatIni() {
+                    return this.daftarSoal[this.indexSoal];
+                },
+                get jumlahDijawab() {
+                    return Object.keys(this.jawabanUser).length;
+                },
+                get jumlahRagu() {
+                    return Object.values(this.raguUser).filter(Boolean).length;
+                },
+
+                pilihJalur(slug) {
+                    this.jalurAktif = slug;
+                },
+                bukaCat() {
+                    this.tabAktif = 'cat';
+                    if (this.sisaDetik <= 0) this.sisaDetik = 600;
+                },
+                mulaiTimer() {
+                    if (this.timerHandle) clearInterval(this.timerHandle);
+                    this.timerHandle = setInterval(() => {
+                        if (this.tabAktif === 'cat' && this.sisaDetik > 0) {
+                            this.sisaDetik--;
+                            const id = this.soalSaatIni.id;
+                            this.waktuPerSoal[id] = (this.waktuPerSoal[id] || 0) + 1;
+                        }
+                    }, 1000);
+                },
+                formatTimer(detik) {
+                    const m = Math.floor(detik / 60);
+                    const s = detik % 60;
+                    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+                },
+                pilihJawaban(soalId, label) {
+                    this.jawabanUser[soalId] = label;
+                },
+                toggleRagu(soalId) {
+                    this.raguUser[soalId] = !this.raguUser[soalId];
+                },
+                toggleCoret(soalId, label) {
+                    const saatIni = this.dicoretUser[soalId] || [];
+                    if (saatIni.includes(label)) {
+                        this.dicoretUser[soalId] = saatIni.filter(l => l !== label);
+                    } else {
+                        this.dicoretUser[soalId] = [...saatIni, label];
+                    }
+                },
+                isDicoret(soalId, label) {
+                    return (this.dicoretUser[soalId] || []).includes(label);
+                },
+                pindahSoal(target) {
+                    if (target >= 0 && target < this.daftarSoal.length) {
+                        this.indexSoal = target;
+                    }
+                },
+                kelasNomor(soalId, idx) {
+                    const aktif = idx === this.indexSoal ? ' ring-2 ring-slate-900 ring-offset-1' : '';
+                    if (this.raguUser[soalId]) return 'border-amber-400 bg-amber-100 text-amber-900' + aktif;
+                    if (this.jawabanUser[soalId]) return 'border-emerald-600 bg-emerald-600 text-white' + aktif;
+                    return 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50' + aktif;
+                },
+                selesaikanUjian() {
+                    let skorTwk = 0, skorTiu = 0, skorTkp = 0;
+                    let jumlahSalah = 0;
+                    const topikSalah = [];
+                    const analitik = this.daftarSoal.map(soal => {
+                        const jwb = this.jawabanUser[soal.id];
+                        const durasi = Math.max(1, this.waktuPerSoal[soal.id] || 0);
+                        let evaluasi = 'Dilewati';
+
+                        if (!jwb) {
+                            jumlahSalah++;
+                            topikSalah.push(soal.subtes + ' — ' + soal.topik);
+                        } else if (soal.tipe === 'biner') {
+                            if (jwb === soal.benar) {
+                                if (soal.subtes === 'TWK') skorTwk += 5;
+                                if (soal.subtes === 'TIU') skorTiu += 5;
+                                evaluasi = durasi > soal.waktuTopper * 2.2 ? 'Buang Waktu' : 'Tepat';
+                            } else {
+                                jumlahSalah++;
+                                topikSalah.push(soal.subtes + ' — ' + soal.topik);
+                                evaluasi = durasi < 10 ? 'Ceroboh' : (durasi > soal.waktuTopper * 2.2 ? 'Buang Waktu' : 'Salah Konsep');
+                            }
+                        } else {
+                            const poin = soal.skorOpsi[jwb] || 0;
+                            skorTkp += poin;
+                            if (poin === 5) evaluasi = 'Tepat';
+                            else {
+                                jumlahSalah++;
+                                topikSalah.push(soal.subtes + ' — ' + soal.topik);
+                                evaluasi = poin >= 4 ? 'Hampir Tepat' : 'Salah Konsep';
+                            }
+                        }
+
+                        return {
+                            no: soal.id,
+                            subtes: soal.subtes,
+                            topik: soal.topik,
+                            waktuAnda: durasi,
+                            waktuTopper: soal.waktuTopper,
+                            persenBenar: soal.persenBenar,
+                            persenLewati: soal.persenLewati,
+                            evaluasi
+                        };
+                    });
+
+                    const total = skorTwk + skorTiu + skorTkp;
+                    const maks = 25;
+                    this.hasilRapor = {
+                        total,
+                        maks,
+                        lulus: skorTwk >= 5 && skorTiu >= 5 && skorTkp >= 7,
+                        persentil: total >= 22 ? 5 : (total >= 17 ? 18 : (total >= 12 ? 38 : 64)),
+                        topikLemah: topikSalah[0] || 'Semua topik demo aman',
+                        jumlahKesalahan: jumlahSalah,
+                        subtes: [
+                            { nama: 'TWK', skor: skorTwk, pg: 5, maks: 5 },
+                            { nama: 'TIU', skor: skorTiu, pg: 5, maks: 10 },
+                            { nama: 'TKP', skor: skorTkp, pg: 7, maks: 10 }
+                        ],
+                        analitikSoal: analitik
+                    };
+                    this.sudahSubmit = true;
+                    this.modeFokus = false;
+                    this.tabAktif = 'rapor';
+                },
+                kelasEvaluasi(ev) {
+                    if (ev === 'Tepat') return 'bg-emerald-50 text-emerald-700';
+                    if (ev === 'Ceroboh' || ev === 'Hampir Tepat') return 'bg-amber-50 text-amber-800';
+                    if (ev === 'Buang Waktu' || ev === 'Salah Konsep') return 'bg-red-50 text-red-700';
+                    return 'bg-slate-100 text-slate-600';
+                },
+                konfirmasiQris() {
+                    this.kredit += this.pilihanKredit.jumlah;
+                    this.modalQris = false;
+                },
+                salinRingkasan() {
+                    const ringkas = `${this.jalurData.subBrand} — Skor ${this.hasilRapor.total}/${this.hasilRapor.maks} (${this.hasilRapor.lulus ? 'Lulus PG' : 'Perlu Penguatan'}, Top ${this.hasilRapor.persentil}%). Coba simulasi di jebolin.com`;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(ringkas).then(() => {
+                            this.teksSalin = 'Ringkasan Disalin';
+                            setTimeout(() => { this.teksSalin = 'Salin Ringkasan untuk Threads / X'; }, 2000);
+                        }).catch(() => {
+                            this.teksSalin = 'Siap Disalin Manual';
+                        });
+                    } else {
+                        this.teksSalin = 'Siap Disalin Manual';
+                    }
+                }
+            };
+        }
+    </script>
+</body>
+</html>

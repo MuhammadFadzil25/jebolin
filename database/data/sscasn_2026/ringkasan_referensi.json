@@ -1,0 +1,1364 @@
+{
+  "sumber": "https://sscasn.bkn.go.id/daftar-formasi/ (https://api-rekrutmen.bkn.go.id/portal/api/spf)",
+  "diambil_pada": "2026-12-30T02:44:45.137997+07:00",
+  "total_event": 3,
+  "total_formasi": 30695,
+  "total_kuota": 151465,
+  "total_instansi": 24,
+  "per_event": [
+    {
+      "event_id": "01a10b29-e7be-70f1-bf52-9abbb8d40000",
+      "nama_event": "Seleksi CASN Guru Agama Sekolah Rakyat 2026",
+      "file": "seleksi_casn_guru_agama_sr_2026.json",
+      "file_bytes": 1032755,
+      "jumlah_formasi": 258,
+      "total_kuota": 331,
+      "jumlah_instansi": 1,
+      "instansi": [
+        "Kementerian Sosial"
+      ]
+    },
+    {
+      "event_id": "01a1f6d0-b9de-7098-8ffc-ea929f5ad285",
+      "nama_event": "Seleksi CASN Nasional 2026",
+      "file": "seleksi_casn_nasional_2026.json",
+      "file_bytes": 72520525,
+      "jumlah_formasi": 28683,
+      "total_kuota": 142954,
+      "jumlah_instansi": 23,
+      "instansi": [
+        "Badan Gizi Nasional",
+        "Badan Intelijen Negara",
+        "Badan Pemeriksa Keuangan",
+        "Badan Pengawasan Keuangan dan Pembangunan",
+        "Badan Pusat Statistik",
+        "Badan Siber dan Sandi Negara",
+        "Kejaksaan Republik Indonesia",
+        "Kementerian Agama",
+        "Kementerian Hak Asasi Manusia",
+        "Kementerian Hukum",
+        "Kementerian Imigrasi dan Pemasyarakatan",
+        "Kementerian Kehutanan",
+        "Kementerian Kelautan dan Perikanan",
+        "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+        "Kementerian Kesehatan",
+        "Kementerian Keuangan",
+        "Kementerian Koperasi",
+        "Kementerian Luar Negeri",
+        "Kementerian Pendidikan Dasar dan Menengah",
+        "Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
+        "Kementerian Pertanian",
+        "Kepolisian Negara",
+        "Mahkamah Agung RI"
+      ]
+    },
+    {
+      "event_id": "2a088b36-5cfe-40b5-ba85-331076b90411",
+      "nama_event": "Seleksi CASN Sekolah Rakyat 2026",
+      "file": "seleksi_casn_sekolah_rakyat_2026.json",
+      "file_bytes": 4717937,
+      "jumlah_formasi": 1754,
+      "total_kuota": 8180,
+      "jumlah_instansi": 1,
+      "instansi": [
+        "Kementerian Sosial"
+      ]
+    }
+  ],
+  "instansi": [
+    {
+      "nama": "Badan Gizi Nasional",
+      "jumlah_formasi": 552,
+      "total_kuota": 1618,
+      "jenis_pengadaan": {
+        "CPNS": 552
+      },
+      "jenis_formasi": {
+        "UMUM": 509,
+        "PENYANDANG DISABILITAS": 27,
+        "LULUSAN TERBAIK": 10,
+        "PUTRA/PUTRI PAPUA": 6
+      },
+      "gaji_min": 6360320,
+      "gaji_max": 8734850,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_badan_gizi_nasional_bgn.webp"
+    },
+    {
+      "nama": "Badan Intelijen Negara",
+      "jumlah_formasi": 202,
+      "total_kuota": 300,
+      "jenis_pengadaan": {
+        "CPNS": 202
+      },
+      "jenis_formasi": {
+        "UMUM": 202
+      },
+      "gaji_min": 4500000,
+      "gaji_max": 6500000,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_badan_intelijen_negara_bin.webp"
+    },
+    {
+      "nama": "Badan Pemeriksa Keuangan",
+      "jumlah_formasi": 51,
+      "total_kuota": 952,
+      "jenis_pengadaan": {
+        "CPNS": 51
+      },
+      "jenis_formasi": {
+        "UMUM": 45,
+        "PENYANDANG DISABILITAS": 4,
+        "PUTRA/PUTRI PAPUA": 2
+      },
+      "gaji_min": 13000000,
+      "gaji_max": 19000000,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_badan_pemeriksa_keuangan_bpk.webp"
+    },
+    {
+      "nama": "Badan Pengawasan Keuangan dan Pembangunan",
+      "jumlah_formasi": 27,
+      "total_kuota": 2007,
+      "jenis_pengadaan": {
+        "CPNS": 27
+      },
+      "jenis_formasi": {
+        "UMUM": 21,
+        "PENYANDANG DISABILITAS": 6
+      },
+      "gaji_min": 7700000,
+      "gaji_max": 11500000,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_badan_pengawasan_keuangan_dan_pembangunan_bpkp.webp"
+    },
+    {
+      "nama": "Badan Pusat Statistik",
+      "jumlah_formasi": 135,
+      "total_kuota": 7285,
+      "jenis_pengadaan": {
+        "CPNS": 135
+      },
+      "jenis_formasi": {
+        "UMUM": 70,
+        "PENYANDANG DISABILITAS": 61,
+        "PUTRA/PUTRI PAPUA": 4
+      },
+      "gaji_min": 6791100,
+      "gaji_max": 9414528,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_badan_pusat_statistik_bps.webp"
+    },
+    {
+      "nama": "Badan Siber dan Sandi Negara",
+      "jumlah_formasi": 2,
+      "total_kuota": 200,
+      "jenis_pengadaan": {
+        "CPNS": 2
+      },
+      "jenis_formasi": {
+        "UMUM": 1,
+        "PENYANDANG DISABILITAS": 1
+      },
+      "gaji_min": 5100000,
+      "gaji_max": 5800000,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_badan_siber_dan_sandi_negara_bssn.webp"
+    },
+    {
+      "nama": "Kejaksaan Republik Indonesia",
+      "jumlah_formasi": 30,
+      "total_kuota": 1660,
+      "jenis_pengadaan": {
+        "CPNS": 30
+      },
+      "jenis_formasi": {
+        "UMUM": 24,
+        "PUTRA/PUTRI PAPUA": 3,
+        "LULUSAN TERBAIK": 2,
+        "PENYANDANG DISABILITAS": 1
+      },
+      "gaji_min": 7078720,
+      "gaji_max": 11242276,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_kejaksaan_agung_kejagung.webp"
+    },
+    {
+      "nama": "Kementerian Agama",
+      "jumlah_formasi": 2319,
+      "total_kuota": 5840,
+      "jenis_pengadaan": {
+        "CPNS": 2319
+      },
+      "jenis_formasi": {
+        "UMUM": 2226,
+        "PENYANDANG DISABILITAS": 83,
+        "PUTRA/PUTRI PAPUA": 10
+      },
+      "gaji_min": 7982800,
+      "gaji_max": 9005600,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_kementerian_agama_kemenag.webp"
+    },
+    {
+      "nama": "Kementerian Hak Asasi Manusia",
+      "jumlah_formasi": 16,
+      "total_kuota": 1000,
+      "jenis_pengadaan": {
+        "CPNS": 16
+      },
+      "jenis_formasi": {
+        "UMUM": 9,
+        "PENYANDANG DISABILITAS": 4,
+        "PUTRA/PUTRI PAPUA": 2,
+        "LULUSAN TERBAIK": 1
+      },
+      "gaji_min": 5318250,
+      "gaji_max": 9363950,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_kementerian_hak_asasi_manusia_kemenham.webp"
+    },
+    {
+      "nama": "Kementerian Hukum",
+      "jumlah_formasi": 53,
+      "total_kuota": 1297,
+      "jenis_pengadaan": {
+        "CPNS": 53
+      },
+      "jenis_formasi": {
+        "UMUM": 23,
+        "LULUSAN TERBAIK": 13,
+        "PENYANDANG DISABILITAS": 9,
+        "PUTRA/PUTRI PAPUA": 8
+      },
+      "gaji_min": 5318250,
+      "gaji_max": 9848000,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_kementerian_hukum_kemenkum.webp"
+    },
+    {
+      "nama": "Kementerian Imigrasi dan Pemasyarakatan",
+      "jumlah_formasi": 206,
+      "total_kuota": 10629,
+      "jenis_pengadaan": {
+        "CPNS": 206
+      },
+      "jenis_formasi": {
+        "UMUM": 181,
+        "LULUSAN TERBAIK": 11,
+        "PENYANDANG DISABILITAS": 8,
+        "PUTRA/PUTRI PAPUA": 6
+      },
+      "gaji_min": 4941960,
+      "gaji_max": 8122400,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_kementerian_imigrasi_dan_pemasyarakatan_kemenimipas.webp"
+    },
+    {
+      "nama": "Kementerian Kehutanan",
+      "jumlah_formasi": 3782,
+      "total_kuota": 70000,
+      "jenis_pengadaan": {
+        "CPNS": 3782
+      },
+      "jenis_formasi": {
+        "UMUM": 3250,
+        "PUTRA/PUTRI PAPUA": 506,
+        "PENYANDANG DISABILITAS": 26
+      },
+      "gaji_min": 2184000,
+      "gaji_max": 8500000,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_kementerian_kehutanan_kemenhut.webp"
+    },
+    {
+      "nama": "Kementerian Kelautan dan Perikanan",
+      "jumlah_formasi": 606,
+      "total_kuota": 2132,
+      "jenis_pengadaan": {
+        "CPNS": 606
+      },
+      "jenis_formasi": {
+        "UMUM": 588,
+        "PUTRA/PUTRI PAPUA": 12,
+        "PENYANDANG DISABILITAS": 6
+      },
+      "gaji_min": 5000000,
+      "gaji_max": 8800000,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_kementerian_kelautan_dan_perikanan_kkp.webp"
+    },
+    {
+      "nama": "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "jumlah_formasi": 173,
+      "total_kuota": 1049,
+      "jenis_pengadaan": {
+        "CPNS": 173
+      },
+      "jenis_formasi": {
+        "UMUM": 135,
+        "LULUSAN TERBAIK": 17,
+        "PENYANDANG DISABILITAS": 17,
+        "PUTRA/PUTRI PAPUA": 4
+      },
+      "gaji_min": 2485900,
+      "gaji_max": 9158934,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_kementerian_kependudukan_dan_pembangunan_keluarga_kemendukbangga.webp"
+    },
+    {
+      "nama": "Kementerian Kesehatan",
+      "jumlah_formasi": 9922,
+      "total_kuota": 12612,
+      "jenis_pengadaan": {
+        "CPNS": 9922
+      },
+      "jenis_formasi": {
+        "UMUM": 9922
+      },
+      "gaji_min": 6236300,
+      "gaji_max": 12714000,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_kementerian_kesehatan_kemenkes.webp"
+    },
+    {
+      "nama": "Kementerian Keuangan",
+      "jumlah_formasi": 158,
+      "total_kuota": 1915,
+      "jenis_pengadaan": {
+        "CPNS": 158
+      },
+      "jenis_formasi": {
+        "UMUM": 115,
+        "PENYANDANG DISABILITAS": 20,
+        "LULUSAN TERBAIK": 18,
+        "PUTRA/PUTRI PAPUA": 5
+      },
+      "gaji_min": 5338000,
+      "gaji_max": 11243200,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_kementerian_keuangan_kemenkeu.webp"
+    },
+    {
+      "nama": "Kementerian Koperasi",
+      "jumlah_formasi": 274,
+      "total_kuota": 986,
+      "jenis_pengadaan": {
+        "CPNS": 274
+      },
+      "jenis_formasi": {
+        "UMUM": 240,
+        "PENYANDANG DISABILITAS": 20,
+        "LULUSAN TERBAIK": 10,
+        "PUTRA/PUTRI PAPUA": 4
+      },
+      "gaji_min": 4977040,
+      "gaji_max": 8307800,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_kementerian_koperasi_kemenkop.webp"
+    },
+    {
+      "nama": "Kementerian Luar Negeri",
+      "jumlah_formasi": 24,
+      "total_kuota": 285,
+      "jenis_pengadaan": {
+        "CPNS": 24
+      },
+      "jenis_formasi": {
+        "UMUM": 22,
+        "PUTRA/PUTRI PAPUA": 1,
+        "PENYANDANG DISABILITAS": 1
+      },
+      "gaji_min": 5000000,
+      "gaji_max": 10000000,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_kementerian_luar_negeri_kemlu.webp"
+    },
+    {
+      "nama": "Kementerian Pendidikan Dasar dan Menengah",
+      "jumlah_formasi": 1229,
+      "total_kuota": 3187,
+      "jenis_pengadaan": {
+        "CPNS": 1229
+      },
+      "jenis_formasi": {
+        "UMUM": 1165,
+        "PENYANDANG DISABILITAS": 64
+      },
+      "gaji_min": 5061450,
+      "gaji_max": 8852750,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_kementerian_pendidikan_dasar_dan_menengah_kemendikdasmen.webp"
+    },
+    {
+      "nama": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
+      "jumlah_formasi": 7254,
+      "total_kuota": 10456,
+      "jenis_pengadaan": {
+        "CPNS": 7254
+      },
+      "jenis_formasi": {
+        "UMUM": 6772,
+        "PENYANDANG DISABILITAS": 211,
+        "LULUSAN TERBAIK": 171,
+        "PUTRA/PUTRI PAPUA": 100
+      },
+      "gaji_min": 2485900,
+      "gaji_max": 14363950,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_kementerian_pendidikan_tinggi_sains_dan_teknologi_kemdiktisaintek.webp"
+    },
+    {
+      "nama": "Kementerian Pertanian",
+      "jumlah_formasi": 1013,
+      "total_kuota": 2364,
+      "jenis_pengadaan": {
+        "CPNS": 1013
+      },
+      "jenis_formasi": {
+        "UMUM": 935,
+        "PENYANDANG DISABILITAS": 46,
+        "LULUSAN TERBAIK": 24,
+        "PUTRA/PUTRI PAPUA": 8
+      },
+      "gaji_min": 2184000,
+      "gaji_max": 7380850,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_kementerian_pertanian_kementan.webp"
+    },
+    {
+      "nama": "Kementerian Sosial",
+      "jumlah_formasi": 2012,
+      "total_kuota": 8511,
+      "jenis_pengadaan": {
+        "PPPK Guru": 1992,
+        "PPPK Teknis": 20
+      },
+      "jenis_formasi": {
+        "UMUM": 2012
+      },
+      "gaji_min": null,
+      "gaji_max": null,
+      "events": [
+        "Seleksi CASN Guru Agama Sekolah Rakyat 2026",
+        "Seleksi CASN Sekolah Rakyat 2026"
+      ],
+      "logo_url": "/images/instansi/logo_kemensos.webp"
+    },
+    {
+      "nama": "Kepolisian Negara",
+      "jumlah_formasi": 633,
+      "total_kuota": 750,
+      "jenis_pengadaan": {
+        "CPNS": 633
+      },
+      "jenis_formasi": {
+        "UMUM": 605,
+        "PENYANDANG DISABILITAS": 15,
+        "LULUSAN TERBAIK": 9,
+        "PUTRA/PUTRI PAPUA": 4
+      },
+      "gaji_min": 5500000,
+      "gaji_max": 7500000,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_kepolisian_negara_republik_indonesia_polri.webp"
+    },
+    {
+      "nama": "Mahkamah Agung RI",
+      "jumlah_formasi": 22,
+      "total_kuota": 4430,
+      "jenis_pengadaan": {
+        "CPNS": 22
+      },
+      "jenis_formasi": {
+        "UMUM": 18,
+        "PUTRA/PUTRI PAPUA": 2,
+        "PENYANDANG DISABILITAS": 2
+      },
+      "gaji_min": 2485900,
+      "gaji_max": 10856700,
+      "events": [
+        "Seleksi CASN Nasional 2026"
+      ],
+      "logo_url": "/images/instansi/logo_mahkamah_agung_ma.webp"
+    }
+  ],
+  "group_pendidikan": {
+    "S-2": 8660,
+    "Profesi": 6924,
+    "S-1/Sarjana": 4773,
+    "Diploma III/Sarjana Muda": 4578,
+    "Diploma IV": 3068,
+    "S-3/Doktor": 1843,
+    "SLTA": 1520,
+    "SLTA Kejuruan": 1488,
+    "Subspesialis": 1,
+    "SLTA Keguruan": 1
+  },
+  "jenis_formasi": {
+    "UMUM": 29090,
+    "PUTRA/PUTRI PAPUA": 687,
+    "PENYANDANG DISABILITAS": 632,
+    "LULUSAN TERBAIK": 286
+  },
+  "jenis_pengadaan": {
+    "CPNS": 28683,
+    "PPPK Guru": 1992,
+    "PPPK Teknis": 20
+  },
+  "jurusan_terbanyak": [
+    {
+      "nama": "PROFESI DOKTER GIGI",
+      "jumlah_formasi": 4199
+    },
+    {
+      "nama": "PROFESI DOKTER",
+      "jumlah_formasi": 2488
+    },
+    {
+      "nama": "S-1 HUKUM",
+      "jumlah_formasi": 1593
+    },
+    {
+      "nama": "S-1 MANAJEMEN",
+      "jumlah_formasi": 1469
+    },
+    {
+      "nama": "D-III RADIOLOGI",
+      "jumlah_formasi": 1332
+    },
+    {
+      "nama": "D-III TEKNIK RADIOLOGI",
+      "jumlah_formasi": 1331
+    },
+    {
+      "nama": "D-III RADIODIAGNOSTIK DAN RADIOTERAPI",
+      "jumlah_formasi": 1330
+    },
+    {
+      "nama": "D-III TEKNIK RONTGEN",
+      "jumlah_formasi": 1330
+    },
+    {
+      "nama": "D-III TEKNIK RADIODIAGNOSTIK DAN RADIOTERAPI",
+      "jumlah_formasi": 1330
+    },
+    {
+      "nama": "SMK KEHUTANAN",
+      "jumlah_formasi": 1317
+    },
+    {
+      "nama": "S-1 SISTEM INFORMASI",
+      "jumlah_formasi": 1293
+    },
+    {
+      "nama": "S-1 BIOLOGI",
+      "jumlah_formasi": 1165
+    },
+    {
+      "nama": "S-1 ILMU HUKUM",
+      "jumlah_formasi": 1152
+    },
+    {
+      "nama": "S-1 PETERNAKAN",
+      "jumlah_formasi": 1135
+    },
+    {
+      "nama": "S-1 AKUNTANSI",
+      "jumlah_formasi": 1125
+    },
+    {
+      "nama": "S-1 PERTANIAN",
+      "jumlah_formasi": 1096
+    },
+    {
+      "nama": "S-1 ILMU PEMERINTAHAN",
+      "jumlah_formasi": 1088
+    },
+    {
+      "nama": "S-1 KEHUTANAN",
+      "jumlah_formasi": 1085
+    },
+    {
+      "nama": "S-1 ADMINISTRASI PUBLIK",
+      "jumlah_formasi": 1062
+    },
+    {
+      "nama": "S-1 ILMU KELAUTAN",
+      "jumlah_formasi": 1052
+    },
+    {
+      "nama": "S-1 PENGELOLAAN HUTAN",
+      "jumlah_formasi": 1046
+    },
+    {
+      "nama": "S-1 EKONOMI",
+      "jumlah_formasi": 1039
+    },
+    {
+      "nama": "S-1 AKUAKULTUR",
+      "jumlah_formasi": 1022
+    },
+    {
+      "nama": "S-1 PERIKANAN",
+      "jumlah_formasi": 1020
+    },
+    {
+      "nama": "S-1 TEKNIK INFORMATIKA",
+      "jumlah_formasi": 1018
+    },
+    {
+      "nama": "S-1 ILMU PERTANIAN",
+      "jumlah_formasi": 1005
+    },
+    {
+      "nama": "S-1 SOSIAL EKONOMI PERTANIAN",
+      "jumlah_formasi": 992
+    },
+    {
+      "nama": "D-IV PERTANIAN",
+      "jumlah_formasi": 990
+    },
+    {
+      "nama": "S-1 MANAJEMEN HUTAN",
+      "jumlah_formasi": 982
+    },
+    {
+      "nama": "S-1 ILMU KOMUNIKASI",
+      "jumlah_formasi": 963
+    },
+    {
+      "nama": "S-1 KONSERVASI SUMBER DAYA HUTAN DAN EKOWISATA",
+      "jumlah_formasi": 960
+    },
+    {
+      "nama": "S-1 SILVIKULTUR",
+      "jumlah_formasi": 960
+    },
+    {
+      "nama": "S-1 REKAYASA KEHUTANAN",
+      "jumlah_formasi": 960
+    },
+    {
+      "nama": "S-1 ILMU PERIKANAN",
+      "jumlah_formasi": 960
+    },
+    {
+      "nama": "D-III PERTANIAN",
+      "jumlah_formasi": 956
+    },
+    {
+      "nama": "S-1 BIOLOGI TERAPAN",
+      "jumlah_formasi": 952
+    },
+    {
+      "nama": "S-1 TEKNOLOGI HASIL HUTAN",
+      "jumlah_formasi": 952
+    },
+    {
+      "nama": "D-III KEHUTANAN",
+      "jumlah_formasi": 924
+    },
+    {
+      "nama": "D-III PENGELOLAAN HUTAN",
+      "jumlah_formasi": 923
+    },
+    {
+      "nama": "D-III PENGELOLAAN HASIL HUTAN",
+      "jumlah_formasi": 921
+    },
+    {
+      "nama": "D-III BUDI DAYA TANAMAN HUTAN",
+      "jumlah_formasi": 921
+    },
+    {
+      "nama": "S-1 ILMU BIOLOGI",
+      "jumlah_formasi": 905
+    },
+    {
+      "nama": "S-1 MIKROBIOLOGI",
+      "jumlah_formasi": 881
+    },
+    {
+      "nama": "D-IV PETERNAKAN",
+      "jumlah_formasi": 880
+    },
+    {
+      "nama": "S-1 GEOGRAFI",
+      "jumlah_formasi": 876
+    },
+    {
+      "nama": "S-1 ILMU PETERNAKAN",
+      "jumlah_formasi": 875
+    },
+    {
+      "nama": "SLTA SEDERAJAT",
+      "jumlah_formasi": 870
+    },
+    {
+      "nama": "S-1 TEKNOLOGI INFORMASI",
+      "jumlah_formasi": 868
+    },
+    {
+      "nama": "D-IV KEHUTANAN",
+      "jumlah_formasi": 868
+    },
+    {
+      "nama": "S-1 ILMU KEHUTANAN",
+      "jumlah_formasi": 867
+    },
+    {
+      "nama": "D-IV PENGELOLAAN HUTAN",
+      "jumlah_formasi": 866
+    },
+    {
+      "nama": "S-1 BUDIDAYA HUTAN",
+      "jumlah_formasi": 866
+    },
+    {
+      "nama": "S-1 EKONOMI PEMBANGUNAN",
+      "jumlah_formasi": 830
+    },
+    {
+      "nama": "S-1 SOSIOLOGI",
+      "jumlah_formasi": 797
+    },
+    {
+      "nama": "S-1 AGRIBISNIS",
+      "jumlah_formasi": 765
+    },
+    {
+      "nama": "S-1 SAINS INFORMASI GEOGRAFI",
+      "jumlah_formasi": 765
+    },
+    {
+      "nama": "S-1 PENGELOLAAN SUMBER DAYA LAHAN",
+      "jumlah_formasi": 763
+    },
+    {
+      "nama": "S-1 AGRONOMI",
+      "jumlah_formasi": 750
+    },
+    {
+      "nama": "SMK PERTANIAN",
+      "jumlah_formasi": 740
+    },
+    {
+      "nama": "D-III PENYULUHAN KEHUTANAN",
+      "jumlah_formasi": 726
+    },
+    {
+      "nama": "S-1 ILMU LINGKUNGAN",
+      "jumlah_formasi": 723
+    },
+    {
+      "nama": "S-1 ADMINISTRASI NEGARA",
+      "jumlah_formasi": 714
+    },
+    {
+      "nama": "D-III GEOGRAFI",
+      "jumlah_formasi": 709
+    },
+    {
+      "nama": "SMK PERIKANAN",
+      "jumlah_formasi": 709
+    },
+    {
+      "nama": "S-1 KONSERVASI HUTAN",
+      "jumlah_formasi": 708
+    },
+    {
+      "nama": "S-1 PERENCANAAN WILAYAH DAN KOTA",
+      "jumlah_formasi": 695
+    },
+    {
+      "nama": "S-1 GEOGRAFI LINGKUNGAN",
+      "jumlah_formasi": 694
+    },
+    {
+      "nama": "S-1 ANTROPOLOGI",
+      "jumlah_formasi": 691
+    },
+    {
+      "nama": "D-III PENGOLAHAN HASIL HUTAN",
+      "jumlah_formasi": 691
+    },
+    {
+      "nama": "D-III EKOWISATA",
+      "jumlah_formasi": 688
+    },
+    {
+      "nama": "D-III PENGELOLAAN HUTAN ALAM PRODUKSI",
+      "jumlah_formasi": 688
+    },
+    {
+      "nama": "D-III TEKNOLOGI PRODUKSI KAYU",
+      "jumlah_formasi": 688
+    },
+    {
+      "nama": "S-1 ILMU SOSIOLOGI",
+      "jumlah_formasi": 686
+    },
+    {
+      "nama": "S-1 STATISTIKA",
+      "jumlah_formasi": 683
+    },
+    {
+      "nama": "S-1 ILMU TANAH",
+      "jumlah_formasi": 678
+    },
+    {
+      "nama": "S-1 MANAJEMEN SUMBER DAYA LAHAN",
+      "jumlah_formasi": 677
+    },
+    {
+      "nama": "S-1 PEMBANGUNAN WILAYAH",
+      "jumlah_formasi": 669
+    },
+    {
+      "nama": "S-1 ILMU EKONOMI",
+      "jumlah_formasi": 649
+    },
+    {
+      "nama": "S-1 PEMULIAAN TANAMAN",
+      "jumlah_formasi": 646
+    },
+    {
+      "nama": "D-III TEKNOLOGI HASIL PERTANIAN",
+      "jumlah_formasi": 640
+    },
+    {
+      "nama": "S-1 PENGELOLAAN SUMBER DAYA PERAIRAN",
+      "jumlah_formasi": 639
+    },
+    {
+      "nama": "S-1 LINGKUNGAN",
+      "jumlah_formasi": 634
+    },
+    {
+      "nama": "S-1 SOSIAL EKONOMI PETERNAKAN",
+      "jumlah_formasi": 622
+    },
+    {
+      "nama": "D-IV AKUNTANSI",
+      "jumlah_formasi": 614
+    },
+    {
+      "nama": "D-III SISTEM INFORMASI",
+      "jumlah_formasi": 613
+    },
+    {
+      "nama": "S-1 KARTOGRAFI DAN PENGINDERAAN JAUH",
+      "jumlah_formasi": 597
+    },
+    {
+      "nama": "S-1 ILMU KOMPUTER",
+      "jumlah_formasi": 595
+    },
+    {
+      "nama": "D-III MANAJEMEN",
+      "jumlah_formasi": 590
+    },
+    {
+      "nama": "S-1 MANAJEMEN ATAU PENGELOLAAN SUMBER DAYA LAHAN",
+      "jumlah_formasi": 583
+    },
+    {
+      "nama": "SMK PERKEBUNAN",
+      "jumlah_formasi": 568
+    },
+    {
+      "nama": "S-1 PROTEKSI TANAMAN",
+      "jumlah_formasi": 556
+    },
+    {
+      "nama": "D-IV GEOGRAFI",
+      "jumlah_formasi": 555
+    },
+    {
+      "nama": "S-1 INFORMATIKA",
+      "jumlah_formasi": 526
+    },
+    {
+      "nama": "D-III TEKNIK INFORMATIKA",
+      "jumlah_formasi": 523
+    },
+    {
+      "nama": "S-1 KONSERVASI SUMBER DAYA ALAM",
+      "jumlah_formasi": 478
+    },
+    {
+      "nama": "S-1 SISTEM DAN TEKNOLOGI INFORMASI",
+      "jumlah_formasi": 466
+    },
+    {
+      "nama": "S-1 MATEMATIKA",
+      "jumlah_formasi": 459
+    },
+    {
+      "nama": "S-1 KRIMINOLOGI",
+      "jumlah_formasi": 456
+    },
+    {
+      "nama": "D-III MANAJEMEN INFORMATIKA",
+      "jumlah_formasi": 450
+    },
+    {
+      "nama": "S-1 KELAUTAN",
+      "jumlah_formasi": 446
+    },
+    {
+      "nama": "D-III PENYULUHAN PERTANIAN",
+      "jumlah_formasi": 438
+    },
+    {
+      "nama": "S-1 TEKNIK GEODESI",
+      "jumlah_formasi": 433
+    },
+    {
+      "nama": "S-1 GEOFISIKA",
+      "jumlah_formasi": 432
+    },
+    {
+      "nama": "D-III BUDI DAYA TANAMAN HORTIKULTURA",
+      "jumlah_formasi": 432
+    },
+    {
+      "nama": "D-III AKUNTANSI",
+      "jumlah_formasi": 431
+    },
+    {
+      "nama": "S-1 TEKNIK PERTANIAN",
+      "jumlah_formasi": 411
+    },
+    {
+      "nama": "S-1 PENYULUHAN PERTANIAN",
+      "jumlah_formasi": 411
+    },
+    {
+      "nama": "S-1 BUDIDAYA PERAIRAN",
+      "jumlah_formasi": 408
+    },
+    {
+      "nama": "S-1 OSEANOGRAFI",
+      "jumlah_formasi": 405
+    },
+    {
+      "nama": "D-III BUDI DAYA TANAMAN PANGAN",
+      "jumlah_formasi": 385
+    },
+    {
+      "nama": "D-III BUDI DAYA TANAMAN PERKEBUNAN",
+      "jumlah_formasi": 385
+    },
+    {
+      "nama": "D-III ILMU KEHUTANAN",
+      "jumlah_formasi": 382
+    },
+    {
+      "nama": "D-III BUDI DAYA PERTANIAN LAHAN KERING",
+      "jumlah_formasi": 382
+    },
+    {
+      "nama": "S-1 TEKNIK KOMPUTER",
+      "jumlah_formasi": 380
+    },
+    {
+      "nama": "S-1 SOSIAL EKONOMI PERIKANAN",
+      "jumlah_formasi": 379
+    },
+    {
+      "nama": "S-1 TEKNIK KELAUTAN",
+      "jumlah_formasi": 378
+    },
+    {
+      "nama": "D-III TEKNIK KOMPUTER",
+      "jumlah_formasi": 377
+    },
+    {
+      "nama": "S-1 TEKNOLOGI PANGAN DAN HASIL PERTANIAN",
+      "jumlah_formasi": 377
+    },
+    {
+      "nama": "S-1 ILMU PANGAN",
+      "jumlah_formasi": 376
+    },
+    {
+      "nama": "S-1 ILMU INFORMATIKA",
+      "jumlah_formasi": 374
+    },
+    {
+      "nama": "S-1 PSIKOLOGI",
+      "jumlah_formasi": 373
+    },
+    {
+      "nama": "D-IV BIOLOGI",
+      "jumlah_formasi": 371
+    },
+    {
+      "nama": "S-1 TEKNOLOGI HASIL PETERNAKAN",
+      "jumlah_formasi": 370
+    },
+    {
+      "nama": "D-IV PERIKANAN",
+      "jumlah_formasi": 367
+    },
+    {
+      "nama": "D-III ADMINISTRASI PERKANTORAN",
+      "jumlah_formasi": 365
+    },
+    {
+      "nama": "S-1 DESAIN KOMUNIKASI VISUAL",
+      "jumlah_formasi": 361
+    },
+    {
+      "nama": "S-1 GEODESI",
+      "jumlah_formasi": 356
+    },
+    {
+      "nama": "D-III KESEHATAN HEWAN",
+      "jumlah_formasi": 354
+    },
+    {
+      "nama": "D-IV SISTEM INFORMASI GEOGRAFIS",
+      "jumlah_formasi": 341
+    },
+    {
+      "nama": "S-1 TEKNIK GEOFISIKA",
+      "jumlah_formasi": 340
+    },
+    {
+      "nama": "S-1 GEOGRAFI DAN ILMU LINGKUNGAN",
+      "jumlah_formasi": 338
+    },
+    {
+      "nama": "S-1 TEKNIK KEHUTANAN",
+      "jumlah_formasi": 338
+    },
+    {
+      "nama": "S-1 KONSERVASI SUMBER DAYA HUTAN",
+      "jumlah_formasi": 338
+    },
+    {
+      "nama": "S-1 KESEHATAN LINGKUNGAN",
+      "jumlah_formasi": 333
+    },
+    {
+      "nama": "S-1 ILMU POLITIK",
+      "jumlah_formasi": 331
+    },
+    {
+      "nama": "S-1 METEOROLOGI",
+      "jumlah_formasi": 331
+    },
+    {
+      "nama": "S-1 MANAJEMEN SUMBER DAYA PERAIRAN",
+      "jumlah_formasi": 331
+    },
+    {
+      "nama": "D-IV TEKNIK INFORMATIKA",
+      "jumlah_formasi": 324
+    },
+    {
+      "nama": "S-1 PEMANFAATAN SUMBER DAYA PERIKANAN",
+      "jumlah_formasi": 322
+    },
+    {
+      "nama": "D-III KOMPUTER",
+      "jumlah_formasi": 316
+    },
+    {
+      "nama": "S-1 SAINS DATA",
+      "jumlah_formasi": 315
+    },
+    {
+      "nama": "S-1 TEKNIK SIPIL",
+      "jumlah_formasi": 314
+    },
+    {
+      "nama": "D-III AGRIBISNIS",
+      "jumlah_formasi": 314
+    },
+    {
+      "nama": "S-1 REKAYASA PERTANIAN",
+      "jumlah_formasi": 314
+    },
+    {
+      "nama": "S-1 TEKNOLOGI HASIL PERIKANAN",
+      "jumlah_formasi": 309
+    },
+    {
+      "nama": "D-III PERKEBUNAN",
+      "jumlah_formasi": 307
+    },
+    {
+      "nama": "S-1 TEKNOLOGI HASIL PERAIRAN",
+      "jumlah_formasi": 306
+    },
+    {
+      "nama": "D-III ADMINISTRASI PUBLIK",
+      "jumlah_formasi": 303
+    },
+    {
+      "nama": "S-1 ILMU ATAU SAINS KELAUTAN",
+      "jumlah_formasi": 300
+    },
+    {
+      "nama": "S-1 AGROBISNIS PERIKANAN",
+      "jumlah_formasi": 300
+    },
+    {
+      "nama": "S-1 PENYULUHAN DAN KOMUNIKASI PERTANIAN",
+      "jumlah_formasi": 297
+    },
+    {
+      "nama": "S-1 MANAJEMEN AGRIBISNIS",
+      "jumlah_formasi": 297
+    },
+    {
+      "nama": "D-III BIOLOGI",
+      "jumlah_formasi": 295
+    },
+    {
+      "nama": "S-1 MANAJEMEN ATAU PENGELOLAAN SUMBER DAYA PERAIRAN",
+      "jumlah_formasi": 295
+    },
+    {
+      "nama": "S-1 HUBUNGAN INTERNASIONAL",
+      "jumlah_formasi": 293
+    },
+    {
+      "nama": "S-1 SUMBER DAYA AKUATIK",
+      "jumlah_formasi": 292
+    },
+    {
+      "nama": "S-1 AGROTEKNOLOGI",
+      "jumlah_formasi": 290
+    },
+    {
+      "nama": "D-III PETERNAKAN",
+      "jumlah_formasi": 286
+    },
+    {
+      "nama": "S-1 PRODUKSI TERNAK",
+      "jumlah_formasi": 286
+    },
+    {
+      "nama": "S-1 NUTRISI DAN TEKNOLOGI PAKAN TERNAK",
+      "jumlah_formasi": 284
+    },
+    {
+      "nama": "S-1 NUTRISI TERNAK",
+      "jumlah_formasi": 283
+    },
+    {
+      "nama": "S-1 ILMU DAN INDUSTRI PETERNAKAN",
+      "jumlah_formasi": 283
+    },
+    {
+      "nama": "S-1 BUDIDAYA TERNAK",
+      "jumlah_formasi": 283
+    },
+    {
+      "nama": "S-1 PRODUKSI DAN TEKNOLOGI PAKAN TERNAK",
+      "jumlah_formasi": 283
+    },
+    {
+      "nama": "S-1 BIOTEKNOLOGI PETERNAKAN",
+      "jumlah_formasi": 283
+    },
+    {
+      "nama": "S-1 EKONOMI PANGAN DAN PERTANIAN",
+      "jumlah_formasi": 283
+    },
+    {
+      "nama": "S-1 ILMU HAMA DAN PENYAKIT PERTANIAN",
+      "jumlah_formasi": 283
+    },
+    {
+      "nama": "S-1 PEMBANGUNAN PETERNAKAN",
+      "jumlah_formasi": 283
+    },
+    {
+      "nama": "S-1 PERTANIAN BERKELANJUTAN",
+      "jumlah_formasi": 283
+    },
+    {
+      "nama": "D-III MANAJEMEN SUMBER DAYA MANUSIA",
+      "jumlah_formasi": 282
+    },
+    {
+      "nama": "S-1 STUDI PEMERINTAHAN",
+      "jumlah_formasi": 276
+    },
+    {
+      "nama": "S-1 ADMINISTRASI BISNIS",
+      "jumlah_formasi": 273
+    },
+    {
+      "nama": "S-1 HUBUNGAN MASYARAKAT",
+      "jumlah_formasi": 273
+    },
+    {
+      "nama": "D-III PERIKANAN TANGKAP",
+      "jumlah_formasi": 273
+    },
+    {
+      "nama": "D-III PERIKANAN",
+      "jumlah_formasi": 268
+    },
+    {
+      "nama": "D-III BUDI DAYA IKAN",
+      "jumlah_formasi": 268
+    },
+    {
+      "nama": "S-1 KIMIA",
+      "jumlah_formasi": 265
+    },
+    {
+      "nama": "D-III TEKNIK KELAUTAN",
+      "jumlah_formasi": 260
+    },
+    {
+      "nama": "S-2 ILMU KOMPUTER",
+      "jumlah_formasi": 258
+    },
+    {
+      "nama": "D-III TEKNOLOGI KELAUTAN",
+      "jumlah_formasi": 258
+    },
+    {
+      "nama": "D-III PRODUKSI TERNAK",
+      "jumlah_formasi": 254
+    },
+    {
+      "nama": "D-III BUDIDAYA PERIKANAN",
+      "jumlah_formasi": 252
+    },
+    {
+      "nama": "D-III PERBENIHAN",
+      "jumlah_formasi": 252
+    },
+    {
+      "nama": "D-III TEKNOLOGI HASIL TERNAK",
+      "jumlah_formasi": 251
+    },
+    {
+      "nama": "D-III TEKNOLOGI HASIL PERKEBUNAN",
+      "jumlah_formasi": 251
+    },
+    {
+      "nama": "D-III NUTRISI DAN MAKANAN TERNAK",
+      "jumlah_formasi": 250
+    },
+    {
+      "nama": "D-III ILMU PETERNAKAN",
+      "jumlah_formasi": 250
+    },
+    {
+      "nama": "D-III KELAUTAN",
+      "jumlah_formasi": 250
+    },
+    {
+      "nama": "D-III PRODUKSI DAN TEKNOLOGI PAKAN TERNAK",
+      "jumlah_formasi": 250
+    },
+    {
+      "nama": "D-III USAHA BUDI DAYA IKAN",
+      "jumlah_formasi": 250
+    },
+    {
+      "nama": "D-III USAHA BUDI DAYA TERNAK",
+      "jumlah_formasi": 250
+    },
+    {
+      "nama": "D-III BIOLOGI TERAPAN",
+      "jumlah_formasi": 250
+    },
+    {
+      "nama": "D-III BIOTEKNOLOGI PETERNAKAN",
+      "jumlah_formasi": 250
+    },
+    {
+      "nama": "D-III ILMU BIOLOGI",
+      "jumlah_formasi": 250
+    },
+    {
+      "nama": "D-III MIKROBIOLOGI",
+      "jumlah_formasi": 250
+    },
+    {
+      "nama": "D-III PEMBANGUNAN PETERNAKAN",
+      "jumlah_formasi": 250
+    },
+    {
+      "nama": "D-III SOSIAL EKONOMI PETERNAKAN",
+      "jumlah_formasi": 250
+    },
+    {
+      "nama": "S-1 KEDOKTERAN HEWAN",
+      "jumlah_formasi": 250
+    },
+    {
+      "nama": "S-1 TEKNIK LINGKUNGAN",
+      "jumlah_formasi": 247
+    },
+    {
+      "nama": "S-1 TEKNIK ELEKTRO",
+      "jumlah_formasi": 246
+    }
+  ],
+  "statistik_tambahan": {
+    "ramah_disabilitas": 3814,
+    "butuh_str": 10299,
+    "usia_min": 18,
+    "usia_max": 50,
+    "gaji_min": 2184000,
+    "gaji_max": 19000000,
+    "total_logo_resmi": 32
+  }
+}

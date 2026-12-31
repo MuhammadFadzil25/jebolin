@@ -1,0 +1,128 @@
+services:
+    app:
+        image: sail-8.5/app:latest
+        container_name: jebolin-app
+        extra_hosts:
+            - 'host.docker.internal:host-gateway'
+        ports:
+            - '${APP_PORT:-8400}:80'
+            - '${VITE_PORT:-5184}:5173'
+        environment:
+            WWWUSER: '${WWWUSER:-1000}'
+            LARAVEL_SAIL: 1
+            XDEBUG_MODE: '${SAIL_XDEBUG_MODE:-off}'
+            IGNITION_LOCAL_SITES_PATH: '${PWD}'
+        volumes:
+            - '.:/var/www/html'
+        networks:
+            - jebolin
+        depends_on:
+            mysql:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
+
+    mysql:
+        image: mysql:8.4
+        container_name: jebolin-mysql
+        ports:
+            - '${FORWARD_DB_PORT:-3310}:3306'
+        environment:
+            MYSQL_ROOT_PASSWORD: '${DB_PASSWORD:-secret}'
+            MYSQL_ROOT_HOST: '%'
+            MYSQL_DATABASE: '${DB_DATABASE:-jebolin}'
+            MYSQL_USER: '${DB_USERNAME:-jebolin}'
+            MYSQL_PASSWORD: '${DB_PASSWORD:-secret}'
+        volumes:
+            - 'jebolin-mysql:/var/lib/mysql'
+        networks:
+            - jebolin
+        healthcheck:
+            test:
+                - CMD
+                - mysqladmin
+                - ping
+                - '-p${DB_PASSWORD:-secret}'
+            retries: 12
+            timeout: 5s
+            interval: 5s
+            start_period: 60s
+
+    redis:
+        image: redis:7-alpine
+        container_name: jebolin-redis
+        ports:
+            - '${FORWARD_REDIS_PORT:-6384}:6379'
+        volumes:
+            - 'jebolin-redis:/data'
+        networks:
+            - jebolin
+        healthcheck:
+            test:
+                - CMD
+                - redis-cli
+                - ping
+            retries: 5
+            timeout: 5s
+            interval: 5s
+
+    queue:
+        image: sail-8.5/app:latest
+        container_name: jebolin-queue
+        command: php /var/www/html/artisan queue:work --sleep=3 --tries=3 --max-time=3600
+        environment:
+            WWWUSER: '${WWWUSER:-1000}'
+            LARAVEL_SAIL: 1
+        volumes:
+            - '.:/var/www/html'
+        networks:
+            - jebolin
+        restart: unless-stopped
+        depends_on:
+            mysql:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
+
+    scheduler:
+        image: sail-8.5/app:latest
+        container_name: jebolin-scheduler
+        command: php /var/www/html/artisan schedule:work
+        environment:
+            WWWUSER: '${WWWUSER:-1000}'
+            LARAVEL_SAIL: 1
+        volumes:
+            - '.:/var/www/html'
+        networks:
+            - jebolin
+        restart: unless-stopped
+        depends_on:
+            mysql:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
+
+    phpmyadmin:
+        image: phpmyadmin/phpmyadmin:latest
+        container_name: jebolin-phpmyadmin
+        ports:
+            - '${FORWARD_PMA_PORT:-8480}:80'
+        environment:
+            PMA_HOST: mysql
+            PMA_PORT: 3306
+            UPLOAD_LIMIT: 64M
+        networks:
+            - jebolin
+        depends_on:
+            mysql:
+                condition: service_healthy
+
+networks:
+    jebolin:
+        driver: bridge
+
+volumes:
+    jebolin-mysql:
+        driver: local
+    jebolin-redis:
+        driver: local

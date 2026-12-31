@@ -1,0 +1,131 @@
+services:
+    caddy:
+        image: caddy:2-alpine
+        container_name: jebolin-caddy
+        restart: unless-stopped
+        ports:
+            - "80:80"
+            - "443:443"
+            - "443:443/udp"
+        environment:
+            SITE_ADDRESS: "${SITE_ADDRESS:-:80}"
+        volumes:
+            - ./docker/prod/Caddyfile:/etc/caddy/Caddyfile:ro
+            - jebolin_public_prod:/var/www/html/public:ro
+            - ./storage/app/public:/var/www/html/public/storage:ro
+            - caddy_data:/data
+            - caddy_config:/config
+        networks:
+            - jebolin
+        depends_on:
+            - app
+
+    app:
+        build:
+            context: .
+            dockerfile: Dockerfile.prod
+        image: jebolin-app:prod
+        container_name: jebolin-app
+        restart: unless-stopped
+        env_file:
+            - .env
+        volumes:
+            - ./.env:/var/www/html/.env:ro
+            - ./storage:/var/www/html/storage
+            - jebolin_public_prod:/shared-public
+        networks:
+            - jebolin
+        depends_on:
+            mysql:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
+
+    queue:
+        image: jebolin-app:prod
+        container_name: jebolin-queue
+        restart: unless-stopped
+        command: php artisan queue:work redis --sleep=3 --tries=3 --max-time=3600
+        env_file:
+            - .env
+        volumes:
+            - ./.env:/var/www/html/.env:ro
+            - ./storage:/var/www/html/storage
+        networks:
+            - jebolin
+        depends_on:
+            app:
+                condition: service_started
+            mysql:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
+
+    scheduler:
+        image: jebolin-app:prod
+        container_name: jebolin-scheduler
+        restart: unless-stopped
+        command: php artisan schedule:work
+        env_file:
+            - .env
+        volumes:
+            - ./.env:/var/www/html/.env:ro
+            - ./storage:/var/www/html/storage
+        networks:
+            - jebolin
+        depends_on:
+            app:
+                condition: service_started
+            mysql:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
+
+    mysql:
+        image: mysql:8.4
+        container_name: jebolin-mysql
+        restart: unless-stopped
+        environment:
+            MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:-ganti-root-password-kuat}"
+            MYSQL_DATABASE: "${DB_DATABASE:-jebolin}"
+            MYSQL_USER: "${DB_USERNAME:-jebolin}"
+            MYSQL_PASSWORD: "${DB_PASSWORD:-ganti-password-db-kuat}"
+        volumes:
+            - ./docker/prod/mysql.cnf:/etc/mysql/conf.d/zz-jebolin.cnf:ro
+            - jebolin_mysql_prod:/var/lib/mysql
+        networks:
+            - jebolin
+        healthcheck:
+            test: ["CMD-SHELL", "mysqladmin ping -h localhost -u$$MYSQL_USER -p$$MYSQL_PASSWORD || exit 1"]
+            retries: 15
+            timeout: 5s
+            interval: 5s
+            start_period: 40s
+
+    redis:
+        image: redis:7-alpine
+        container_name: jebolin-redis
+        restart: unless-stopped
+        command: ["sh", "-c", "exec redis-server --appendonly yes --maxmemory 512mb --maxmemory-policy allkeys-lru --requirepass \"$${REDIS_PASSWORD}\""]
+        environment:
+            REDIS_PASSWORD: "${REDIS_PASSWORD:-ganti-password-redis-kuat}"
+        volumes:
+            - jebolin_redis_prod:/data
+        networks:
+            - jebolin
+        healthcheck:
+            test: ["CMD-SHELL", "redis-cli -a \"$${REDIS_PASSWORD}\" ping | grep -q PONG"]
+            retries: 10
+            timeout: 5s
+            interval: 5s
+
+networks:
+    jebolin:
+        driver: bridge
+
+volumes:
+    jebolin_public_prod:
+    jebolin_mysql_prod:
+    jebolin_redis_prod:
+    caddy_data:
+    caddy_config:
