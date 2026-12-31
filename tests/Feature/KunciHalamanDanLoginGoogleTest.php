@@ -154,5 +154,15 @@ class KunciHalamanDanLoginGoogleTest extends TestCase
         $user = User::where('email', 'pejuang.gmail@gmail.com')->firstOrFail();
         $this->assertNotNull($user->email_verified_at);
         $this->assertSame('google-sub-999', $user->google_id);
+
+        // 4. Redirect kanonik host (www.jebolin.tech -> jebolin.tech) & tombol membawa route auth.google + ref
+        auth()->logout();
+        config(['jebolin.google_oauth.redirect_uri' => 'https://jebolin.tech/auth/google/callback']);
+
+        $this->get('/masuk')->assertOk()->assertSee(route('auth.google'), false);
+        $this->get('/daftar?ref=AB12CD34')->assertOk()->assertSee('ref=AB12CD34', false);
+
+        $this->get('https://www.jebolin.tech/auth/google?fokus=cpns&ref=ab12cd34')
+            ->assertRedirect('https://jebolin.tech/auth/google?fokus=cpns&ref=AB12CD34');
     }
 }

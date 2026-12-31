@@ -25,7 +25,19 @@
 
             <h1 class="mt-8 font-display text-2xl font-bold tracking-tight text-[#0B1F42] dark:text-white">Daftar</h1>
 
-            <a href="{{ route('auth.google', ($fokus ?? null) ? ['fokus' => $fokus] : []) }}"
+            @if (session('galat'))
+                <div role="alert" class="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800 dark:border-rose-400/30 dark:bg-rose-500/15 dark:text-rose-200">
+                    {{ session('galat') }}
+                </div>
+            @endif
+
+            @if (session('sukses'))
+                <div role="status" class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-200">
+                    {{ session('sukses') }}
+                </div>
+            @endif
+
+            <a href="{{ route('auth.google', array_filter(['fokus' => $fokus ?? null, 'ref' => $ref ?? null])) }}"
                 class="mt-6 flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-[#C9D8EE] bg-[#FCFBF8] text-sm font-semibold text-slate-900 shadow-xs transition hover:border-[#1D4ED8] hover:bg-[#EEF3FB] dark:border-white/15 dark:bg-white dark:hover:bg-slate-100">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>

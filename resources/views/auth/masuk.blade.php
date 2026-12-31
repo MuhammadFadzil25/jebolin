@@ -25,6 +25,18 @@
 
             <h1 class="mt-8 font-display text-2xl font-bold tracking-tight text-[#0B1F42] dark:text-white">Masuk</h1>
 
+            @if (session('galat'))
+                <div role="alert" class="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800 dark:border-rose-400/30 dark:bg-rose-500/15 dark:text-rose-200">
+                    {{ session('galat') }}
+                </div>
+            @endif
+
+            @if (session('sukses'))
+                <div role="status" class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-200">
+                    {{ session('sukses') }}
+                </div>
+            @endif
+
             <a href="{{ route('auth.google', ($fokus ?? null) ? ['fokus' => $fokus] : []) }}"
                 class="mt-6 flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-[#C9D8EE] bg-[#FCFBF8] text-sm font-semibold text-slate-900 shadow-xs transition hover:border-[#1D4ED8] hover:bg-[#EEF3FB] dark:border-white/15 dark:bg-white dark:hover:bg-slate-100">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
